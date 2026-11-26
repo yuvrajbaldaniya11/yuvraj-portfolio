@@ -130,7 +130,12 @@ export function Hero() {
           </div>
         </Reveal>
 
-        <div className="flex flex-col gap-6">
+        {/* Capped and right-aligned: the portrait is square and fills this
+            column, so an uncapped track (692px at 1920, 691px stacked at 768)
+            would make the hero far taller than a screen. The cap is on the
+            column, not the portrait, so the photo and the card below it stay
+            exactly the same width at every size. */}
+        <div className="mx-auto flex w-full max-w-[560px] flex-col gap-6 lg:ml-auto lg:mr-0">
           <Portrait className="mt-4 lg:mt-0" />
           <HeroPanel />
         </div>

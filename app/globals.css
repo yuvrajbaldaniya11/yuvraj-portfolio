@@ -606,6 +606,54 @@ html.js [data-hw]:not([data-inview]) .hw-shine {
   }
 }
 
+/* ── Hero portrait (components/home/hero/Portrait) ────────────────────── */
+.portrait-img {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A green scan passes down the photo twice on load, then rests: bounded
+   motion, same rule as the handwritten name (WCAG 2.2.2). No endless
+   repaint behind the first thing a visitor reads. */
+.portrait-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 42%;
+  animation: portrait-scan 2.9s cubic-bezier(0.45, 0, 0.55, 1) 0.5s 2 both;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    hsl(var(--primary) / 0.08) 38%,
+    hsl(var(--primary) / 0.26) 50%,
+    hsl(var(--primary) / 0.08) 62%,
+    transparent 100%
+  );
+}
+
+/* The hover extras are a pointer-only reward; a phone shows the photo as it is. */
+@media (hover: hover) {
+  .group:hover .portrait-img {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes portrait-scan {
+  0% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(280%);
+    opacity: 0;
+  }
+}
+
 /* ── Keyframes ────────────────────────────────────────────────────────── */
 @keyframes marquee {
   0% {
