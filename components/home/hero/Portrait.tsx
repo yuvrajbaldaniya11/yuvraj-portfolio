@@ -8,7 +8,8 @@ const initials = `${site.firstName[0]}${site.lastName[0]}`;
 
 /**
  * Hero portrait frame: offset accent border (shifts in on hover), four corner
- * brackets, grayscale → color over 700ms. With no `site.portrait` it shows a
+ * brackets, grayscale → color on hover over 700ms (always colour where the
+ * pointer cannot hover). With no `site.portrait` it shows a
  * monogram on a faint grid that goes from muted to accent on hover.
  */
 export function Portrait({ className }: { className?: string }) {
@@ -31,7 +32,9 @@ export function Portrait({ className }: { className?: string }) {
             height={800}
             preload
             sizes="(min-width: 1024px) 432px, 280px"
-            className="relative aspect-square w-full object-cover contrast-[1.04] grayscale transition-all duration-700 group-hover:grayscale-0"
+            // Touch devices never fire hover, so the colour state would be
+            // unreachable on a phone: show the photo in colour there instead.
+            className="relative aspect-square w-full object-cover contrast-[1.04] grayscale transition-all duration-700 group-hover:grayscale-0 [@media(hover:none)]:grayscale-0"
           />
         ) : (
           <Monogram />

@@ -36,7 +36,7 @@ export const site = {
   },
 
   /** Owner photo under /public/images. null → monogram placeholder. */
-  portrait: null as string | null,
+  portrait: "/images/yuvraj.jpg" as string | null,
 
   /**
    * Local PDF in /public. null hides every Resume CTA. The PDF must not show a

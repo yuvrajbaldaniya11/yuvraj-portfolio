@@ -33,13 +33,14 @@ export function SelectedWork() {
           leadEvery={4}
           initialCount={INITIAL}
           className="lg:grid-cols-12"
+          /* Sits next to "View more". Also a real link: that toggle needs JS,
+             this works without it. */
+          actions={
+            <PillButton href="/works" variant="secondary" className="px-5 sm:px-8" icon={<ArrowUpRight aria-hidden="true" className="size-4" />}>
+              All case studies
+            </PillButton>
+          }
         />
-        {/* Also a real link: "View more" needs JS, this works without it. */}
-        <div className="mt-6 text-center">
-          <PillButton href="/works" variant="secondary" className="px-8" icon={<ArrowUpRight aria-hidden="true" className="size-4" />}>
-            All case studies
-          </PillButton>
-        </div>
       </div>
     </section>
   );

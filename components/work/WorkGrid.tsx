@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { type ReactNode, useCallback, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { Project } from "@/content/types";
 import { cn } from "@/lib/utils";
@@ -20,6 +20,7 @@ export function WorkGrid({
   spans,
   leadEvery,
   initialCount,
+  actions,
 }: {
   projects: Project[];
   className?: string;
@@ -32,6 +33,12 @@ export function WorkGrid({
    * toggle reports the real state. Omit to show all.
    */
   initialCount?: number;
+  /**
+   * Rendered beside the "View more" toggle in the same row (the home grid
+   * passes its "All case studies" link). Comes in already rendered from the
+   * server component, so that link still works with JS off.
+   */
+  actions?: ReactNode;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
@@ -57,20 +64,25 @@ export function WorkGrid({
         ))}
       </div>
 
-      {extra > 0 && (
-        <div className="mt-8 text-center">
-          <button
-            type="button"
-            onClick={() => setExpanded((v) => !v)}
-            aria-expanded={expanded}
-            className="btn-push inline-flex items-center justify-center gap-2 rounded-full border border-border px-8 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-foreground"
-          >
-            {expanded ? "Show less" : `View more (${extra})`}
-            <ChevronDown
-              aria-hidden="true"
-              className={cn("size-4 transition-transform duration-200", expanded && "rotate-180")}
-            />
-          </button>
+      {/* One row: the toggle and whatever the caller passes sit side by side,
+          wrapping to two lines only when they no longer fit. */}
+      {(extra > 0 || actions) && (
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          {extra > 0 && (
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              aria-expanded={expanded}
+              className="btn-push inline-flex items-center justify-center gap-2 rounded-full border border-border px-5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-foreground sm:px-8"
+            >
+              {expanded ? "Show less" : `View more (${extra})`}
+              <ChevronDown
+                aria-hidden="true"
+                className={cn("size-4 transition-transform duration-200", expanded && "rotate-180")}
+              />
+            </button>
+          )}
+          {actions}
         </div>
       )}
 
