@@ -1,26 +1,812 @@
 @import "tailwindcss";
+/* Route styles bundled into the one global sheet (one render-blocking request
+   on home instead of a separate route chunk; see components/home/home.css). */
+@import "../components/home/home.css";
+@import "../components/home/pipeline/pipeline.css";
+@import "../components/work/work-card.css";
+@import "../components/notes/notes.css";
 
+/* light: / dark: follow html[data-color-mode], not prefers-color-scheme. */
+@custom-variant light (&:where([data-color-mode="light"], [data-color-mode="light"] *));
+@custom-variant dark (&:where([data-color-mode="dark"], [data-color-mode="dark"] *));
+
+/*
+ * Design tokens (mirrors the reference). Colors are bare HSL triplets so they
+ * can be used with alpha: hsl(var(--primary) / .35). Tailwind color utilities
+ * (bg-primary, text-muted-foreground, border-border, bg-primary/10 …) map to
+ * them through @theme below.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: 60 7% 7%; /* #131311 */
+  --foreground: 60 12% 92%; /* #edede8 */
+  --card: 60 6% 10%; /* #1b1b18 */
+  --card-foreground: 60 12% 92%;
+  --popover: 60 7% 8%;
+  --popover-foreground: 60 12% 92%;
+  --secondary: 60 5% 13%; /* #23231f */
+  --secondary-foreground: 60 12% 92%;
+  --muted: 60 5% 13%;
+  --muted-foreground: 60 6% 62%; /* #a4a498 */
+  --border: 60 8% 16%; /* #2c2c26 */
+  --input: 60 8% 16%;
+  --destructive: 0 62% 45%;
+  --destructive-foreground: 60 12% 92%;
+  --primary-foreground: 60 7% 7%;
+  --radius: 0.25rem;
+
+  /* Accent: green (Emerald) by default. html[data-accent] swaps it below. */
+  --primary: 142 69% 58%; /* #4ade80 */
+  --circuit-core: hsl(0 0% 100% / 0.95);
+  --circuit-glow: hsl(var(--primary) / 0.5);
+  /* Accent used for text (text-accent, chips, labels). */
+  --accent-text: hsl(var(--primary));
+
+  color-scheme: dark;
 }
+
+html[data-color-mode="light"] {
+  --background: 60 20% 98%; /* #fbfbf9 */
+  --foreground: 60 7% 7%; /* #131311 */
+  --card: 0 0% 100%;
+  --card-foreground: 60 7% 7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 60 7% 7%;
+  --secondary: 60 14% 94%; /* #f2f2ee */
+  --secondary-foreground: 60 7% 12%;
+  --muted: 60 14% 94%;
+  --muted-foreground: 60 4% 38%; /* #65655d */
+  --border: 55 15% 84%; /* #dcdbd0 */
+  --input: 55 15% 84%;
+  --primary-foreground: 0 0% 100%;
+  --primary: 161 90% 26%; /* #077e58 */
+  --circuit-core: hsl(var(--primary));
+  --circuit-glow: hsl(var(--primary) / 0.72);
+  /* A11y deviation: accent text is mixed 18% toward the foreground in light mode
+     so small accent text on accent/10 tints stays >= 4.5:1 (reference ≈ 4.3). */
+  --accent-text: color-mix(in oklab, hsl(var(--primary)) 82%, hsl(var(--foreground)));
+
+  color-scheme: light;
+}
+
+/* Accent palettes (dark / light). Keys match lib/theme.ts. */
+html[data-accent="blue"] { --primary: 231 100% 79%; }
+html[data-accent="cyan"] { --primary: 187 92% 69%; }
+html[data-accent="green"] { --primary: 142 69% 58%; }
+html[data-accent="orange"] { --primary: 27 96% 61%; }
+html[data-accent="pink"] { --primary: 330 85% 70%; }
+html[data-accent="purple"] { --primary: 251 91% 76%; }
+html[data-color-mode="light"][data-accent="blue"] { --primary: 233 73% 48%; }
+html[data-color-mode="light"][data-accent="cyan"] { --primary: 192 80% 28%; }
+html[data-color-mode="light"][data-accent="green"] { --primary: 161 90% 26%; }
+html[data-color-mode="light"][data-accent="orange"] { --primary: 21 90% 42%; }
+html[data-color-mode="light"][data-accent="pink"] { --primary: 330 76% 42%; }
+html[data-color-mode="light"][data-accent="purple"] { --primary: 262 83% 50%; }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-fg: hsl(var(--primary-foreground));
+  --color-accent: var(--accent-text);
+  --color-accent-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-fg: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--primary));
+  --color-destructive: hsl(var(--destructive));
+
+  --font-sans: var(--font-archivo), "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", Consolas, monospace;
+
+  /* Reference radius scale (lg is .5625rem, not .5rem). */
+  --radius-sm: 0.1875rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-marquee: marquee 20s linear infinite;
+  --animate-ping-ring: ping-ring 1.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  --animate-rail-pulse: rail-pulse 3s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  --animate-caret: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Base ─────────────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: hsl(var(--border));
+  }
+
+  /* No global `scroll-behavior: smooth`: it animated Next's scroll-to-top on
+     client navigation (landing case studies at max scroll) and back/forward
+     restoration. In-page scrolls pass behavior: "smooth" explicitly (lib/scroll). */
+  html {
+    font-size: 120%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Pages with the fixed header (home) keep focused controls and hash targets
+     clear of it (WCAG 2.4.11). The bar is 4.5rem tall; 5rem leaves a gap at
+     both root sizes (80px phones, 96px from 641px). */
+  html:has([data-site-header]) {
+    scroll-padding-top: 5rem;
+  }
+
+  /* Programmatic focus targets (sections focused by lib/scroll) get no ring. */
+  [data-focus-target]:focus {
+    outline: none;
+  }
+
+  @media (max-width: 640px) {
+    html {
+      font-size: 100%;
+    }
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 0.24s ease,
+      color 0.24s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Accessible focus ring in the accent color (the reference has none). */
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background-color: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--background));
+  background-color: hsl(var(--secondary));
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground));
+}
+
+/* ── Utilities from the reference ─────────────────────────────────────── */
+
+/**
+ * Page container: full width, so the layout fills the screen instead of
+ * sitting in a centred 1152px column with dead space either side.
+ *
+ * The side padding stays: it is the gutter that keeps text and cards off the
+ * physical screen edge (20px on phones, 38.4px from 768px). Removing it too
+ * would push content under the rounded corners / notch on phones and fail the
+ * responsive overflow checks in tests/responsive.spec.ts.
+ *
+ * Interior document pages (DocLayout) keep their own narrower reading column —
+ * body copy at 1920px wide is unreadable.
+ */
+@utility container-page {
+  width: 100%;
+  padding-inline: --spacing(5);
+  @media (width >= 48rem) {
+    padding-inline: --spacing(8);
+  }
+}
+
+/**
+ * Cancels the container-page gutter so a strip runs edge to edge. The values
+ * are the exact negatives of that gutter (px-5 / md:px-8), so the element lines
+ * up with the viewport rather than guessing with 100vw, which would be wrong by
+ * the scrollbar width and cause horizontal scroll.
+ */
+@utility bleed-x {
+  margin-inline: -1.25rem;
+  @media (width >= 48rem) {
+    margin-inline: -2rem;
+  }
+}
+
+/**
+ * Softens both ends of a moving strip so items are not sliced off at the
+ * viewport edge — they fade in and out instead. Masks the whole strip (rules
+ * and tint included), which reads as the band dissolving at each end.
+ *
+ * The mask is dropped while anything inside has keyboard focus, so a focused
+ * link can never sit invisible inside the faded zone.
+ */
+@utility marquee-fade {
+  --fade: clamp(1.5rem, 6vw, 6rem);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent 100%
+  );
+
+  &:focus-within {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@utility display-lg {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  font-stretch: 108%;
+  text-wrap: balance;
+}
+
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+@utility rule-t {
+  border-top: 1px solid hsl(var(--border));
+}
+
+@utility rule-b {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+@utility ghost-num {
+  font-family: var(--font-mono);
+  color: hsl(var(--primary));
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+/** Hollow display text. Color via --outline-color (default foreground). */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: var(--outline-width, 1px) var(--outline-color, hsl(var(--foreground)));
+}
+@utility text-outline-primary {
+  color: transparent;
+  -webkit-text-stroke: var(--outline-width, 1px) hsl(var(--primary) / var(--outline-alpha, 0.35));
+}
+
+@utility stretch-106 {
+  font-stretch: 106%;
+}
+@utility stretch-108 {
+  font-stretch: 108%;
+}
+@utility stretch-110 {
+  font-stretch: 110%;
+}
+@utility stretch-115 {
+  font-stretch: 115%;
+}
+
+@utility btn-push {
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--cis, 900px);
+}
+
+@utility cap-spot {
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    hsl(var(--primary) / 0.22),
+    transparent 46%
+  );
+}
+
+@layer components {
+  .tech-chip {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    color: var(--accent-text);
+    background: hsl(var(--primary) / 0.08);
+    border: 1px solid hsl(var(--primary) / 0.35);
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.375rem;
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.55);
+    box-shadow:
+      0 0 0 hsl(var(--primary) / 0),
+      inset 0 0 12px hsl(var(--primary) / 0.06);
+    transition:
+      box-shadow 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .tech-chip:hover {
+    background: hsl(var(--primary) / 0.14);
+    border-color: hsl(var(--primary) / 0.6);
+    box-shadow:
+      0 0 14px hsl(var(--primary) / 0.35),
+      inset 0 0 12px hsl(var(--primary) / 0.1);
+  }
+
+  /* Header pill nav */
+  .nav-pill {
+    position: relative;
+    display: block;
+    border-radius: 9999px;
+    padding: 0.375rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+    transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nav-pill:hover {
+    color: hsl(var(--foreground));
+  }
+  .nav-pill-on,
+  .nav-pill-on:hover {
+    color: hsl(var(--primary-foreground));
+    /* The accent fill is also drawn by the Motion `layoutId` indicator span on
+       top of this, in the same color. Painting it on the pill itself as well
+       means the near-black label always has its real background in the DOM:
+       otherwise the label is invisible for the frame before the indicator is
+       positioned (and a contrast checker reads it against the page). */
+    background-color: hsl(var(--primary));
+  }
+  .nav-pill-labels {
+    position: relative;
+    z-index: 10;
+    display: block;
+    overflow: hidden;
+    height: 1.25rem;
+    line-height: 1.25rem;
+  }
+  .nav-pill-label {
+    display: block;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+  .nav-pill-label-alt {
+    color: var(--accent-text);
+  }
+  .nav-pill-on .nav-pill-label-alt {
+    color: inherit;
+  }
+  .nav-pill:hover .nav-pill-label,
+  .nav-pill:focus-visible .nav-pill-label {
+    transform: translateY(-100%);
+  }
+}
+
+/* ── Reveal primitives (components/motion) ────────────────────────────── *
+ * Hidden states apply only under html.js (set by the head script, removed by
+ * a watchdog if React never mounts), so content is visible without JS.     */
+html.js [data-reveal]:not([data-inview]),
+html.js [data-reveal-group]:not([data-inview]) > [data-reveal-item] {
+  opacity: var(--reveal-from-opacity, 0);
+  transform: translate3d(0, var(--reveal-y, 24px), 0) scale(var(--reveal-scale, 1));
+}
+[data-reveal],
+[data-reveal-item] {
+  --_d: calc(var(--reveal-delay, 0s) + var(--i, 0) * var(--stagger-step, 0s));
+  transition:
+    opacity var(--reveal-duration, 0.6s) var(--reveal-ease, cubic-bezier(0.16, 1, 0.3, 1)) var(--_d),
+    transform var(--reveal-duration, 0.6s) var(--reveal-ease, cubic-bezier(0.16, 1, 0.3, 1)) var(--_d);
+}
+/* Leaving the viewport (once = false) resets instantly, like the reference. */
+html.js [data-reveal]:not([data-inview]),
+html.js [data-reveal-group]:not([data-inview]) > [data-reveal-item] {
+  transition-duration: 0s;
+  transition-delay: 0s;
+}
+
+html.js [data-draw-underline]:not([data-inview]) path {
+  stroke-dashoffset: 1.01;
+}
+[data-draw-underline] path {
+  stroke-dasharray: 1 1.02;
+  stroke-dashoffset: 0;
+}
+[data-draw-underline][data-inview] path {
+  transition: stroke-dashoffset 0.95s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.25s;
+}
+
+/* Without JS the header's `scrolled` state never applies; give it the
+   scrolled background so nav text never sits over content. */
+html:not(.js) [data-site-header] {
+  background-color: hsl(var(--background) / 0.8);
+  backdrop-filter: blur(12px);
+}
+/* The menu toggle needs JS; Header renders a <noscript> link row instead,
+   which makes the bar taller below lg. */
+html:not(.js) [data-menu-toggle] {
+  display: none;
+}
+@media (width < 64rem) {
+  html:not(.js):has([data-site-header]) {
+    scroll-padding-top: 8rem;
+  }
+}
+
+/* Placeholder heights for the cv-auto home sections before first render
+   (content box, measured at 320–1440px), so the document height and
+   scrollbar barely move on the first scroll-through. `auto` keeps the real
+   size once a section has rendered. Re-measure when section content changes. */
+#pipeline { --cis: 6050px; }
+#projects { --cis: 3560px; }
+#apps { --cis: 1240px; }
+#all-work { --cis: 2200px; }
+#skills { --cis: 3040px; }
+#experience { --cis: 1630px; }
+#notes { --cis: 990px; }
+#background { --cis: 690px; }
+#games { --cis: 710px; }
+#contact { --cis: 1240px; }
+@media (max-width: 359px) {
+  #pipeline { --cis: 6620px; }
+  #projects { --cis: 4330px; }
+  #apps { --cis: 1430px; }
+  #skills { --cis: 3570px; }
+  #experience { --cis: 1850px; }
+  #games { --cis: 760px; }
+  #contact { --cis: 1340px; }
+}
+@media (min-width: 641px) {
+  #pipeline { --cis: 4950px; }
+  /* Work grid is one column until 900px (WorkGrid). */
+  #projects { --cis: 3890px; }
+  #apps { --cis: 1010px; }
+  #all-work { --cis: 2400px; }
+  #skills { --cis: 3140px; }
+  #experience { --cis: 1450px; }
+  #notes { --cis: 1080px; }
+  #background { --cis: 560px; }
+  #games { --cis: 1000px; }
+  #contact { --cis: 1290px; }
+}
+@media (min-width: 900px) {
+  /* The release-flow diagram turns into a single row here (pipeline.css). */
+  #pipeline { --cis: 4130px; }
+  #projects { --cis: 3130px; }
+  #apps { --cis: 930px; }
+  #skills { --cis: 2890px; }
+  #experience { --cis: 1240px; }
+  #background { --cis: 500px; }
+}
+@media (min-width: 1024px) {
+  #pipeline { --cis: 3600px; }
+  #projects { --cis: 2380px; }
+  #apps { --cis: 840px; }
+  #skills { --cis: 1520px; }
+  #notes { --cis: 1130px; }
+  #background { --cis: 490px; }
+  #contact { --cis: 830px; }
+}
+@media (min-width: 1280px) {
+  #pipeline { --cis: 3060px; }
+  #projects { --cis: 2190px; }
+  #apps { --cis: 780px; }
+  #all-work { --cis: 2430px; }
+  #skills { --cis: 1910px; }
+  #experience { --cis: 1260px; }
+  #notes { --cis: 1060px; }
+  #games { --cis: 1020px; }
+  #contact { --cis: 740px; }
+}
+
+/* Custom cursor hides the native one only while it is active. */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* ── Handwritten hero name (components/home/HandwrittenName) ──────────── */
+.hw-draw {
+  stroke-dasharray: 1 1.02;
+  animation: hw-draw 0.9s cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
+  animation-delay: calc(150ms + var(--i) * 90ms);
+}
+.hw-shine {
+  /* --p: dash length as a fraction of the path (pathLength = 1). */
+  stroke-dasharray: var(--p) calc(1 + var(--p));
+  /* Offsets are lengths (* 1px): Chrome only interpolates the var()-based
+     calc() endpoints in @keyframes when they resolve to <length>. */
+  stroke-dashoffset: calc((1 + var(--p)) * 1px);
+  opacity: 0;
+  /* Two sweeps after the draw-in, then the name rests (bounded motion,
+     WCAG 2.2.2; no endless stroke-dashoffset repaints while reading). */
+  animation:
+    hw-shine 2.6s cubic-bezier(0.455, 0.03, 0.515, 0.955) 2,
+    hw-shine-op 2.6s linear 2;
+  animation-delay: calc(1500ms + var(--i) * 240ms);
+}
+html.js [data-hw]:not([data-inview]) .hw-shine {
+  animation-play-state: paused;
+}
+@keyframes hw-draw {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hw-shine {
+  from {
+    stroke-dashoffset: calc((1 + var(--p)) * 1px);
+  }
+  to {
+    stroke-dashoffset: calc((-1 - var(--p)) * 1px);
+  }
+}
+/* Visible only while the dash is inside the stroke (|o| < .7 with inOutQuad). */
+@keyframes hw-shine-op {
+  0%,
+  27.3% {
+    opacity: 0;
+  }
+  27.4%,
+  72.6% {
+    opacity: 0.95;
+  }
+  72.7%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Keyframes ────────────────────────────────────────────────────────── */
+@keyframes marquee {
+  0% {
+    transform: translateZ(0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes ping-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes rail-pulse {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    top: calc(100% - 6px);
+    opacity: 0;
+  }
+}
+@keyframes edge-pulse {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes circuit-base {
+  0%,
+  to {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+@keyframes circuit-flow {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 50%, 0);
+  }
+}
+@keyframes circuit-flow-reverse {
+  0% {
+    transform: translate3d(0, 50%, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+@keyframes circuit-bloom {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+@keyframes circuit-halo {
+  0%,
+  to {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+@keyframes circuit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes circuit-rise {
+  0%,
+  to {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-1.6px);
+    opacity: 1;
+  }
+}
+@keyframes circuit-boxpulse {
+  0%,
+  to {
+    opacity: 0.35;
+  }
+  15% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.35;
+  }
+}
+@keyframes circuit-cloudpulse {
+  0%,
+  55%,
+  to {
+    opacity: 0.5;
+  }
+  70% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.6;
+  }
+}
+@keyframes circuit-quarter {
+  0%,
+  to {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(90deg);
+  }
+}
+@keyframes circuit-glint {
+  0% {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(35px);
+  }
+}
+
+/* ── "Pause animations" switch (html[data-motion="off"], WCAG 2.2.2) ───── *
+ * Set by components/theme/MotionToggle and the head script. Freezes every CSS
+ * animation in place and hides the purely decorative loops. */
+html[data-motion="off"] *,
+html[data-motion="off"] ::before,
+html[data-motion="off"] ::after {
+  animation-play-state: paused !important;
+}
+html[data-motion="off"] [data-ping-ring],
+html[data-motion="off"] .hw-shine {
+  display: none;
+}
+
+/* ── Reduced motion: stop every non-essential animation ───────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .animate-marquee,
+  [data-marquee-track] {
+    animation: none !important;
+    transform: none !important;
+  }
+  .hw-shine,
+  [data-ping-ring] {
+    display: none;
+  }
+  html.js [data-reveal]:not([data-inview]),
+  html.js [data-reveal-group]:not([data-inview]) > [data-reveal-item] {
+    opacity: 1;
+    transform: none;
+  }
+  html.js [data-draw-underline]:not([data-inview]) path {
+    stroke-dashoffset: 0;
+  }
+  body {
+    transition: none;
+  }
 }

@@ -1,0 +1,109 @@
+/* Home #pipeline: release-flow diagram and stack wall.
+   Bundled into app/globals.css with the other route sheets. */
+
+/* ── Flow diagram (components/home/pipeline/FlowDiagram.tsx) ───────────── *
+ * Below 900px the stages stack and the connector points down; from 900px the
+ * stages sit in a row and the connector points right. Connectors are
+ * ::after pseudo-elements, so they carry no text and never reach the a11y
+ * tree. The arrow is a 1px rule plus a rotated chevron built from two borders. */
+.flow-track {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.flow-stage {
+  position: relative;
+}
+
+/* Connector: vertical while stacked. */
+.flow-stage:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.35rem);
+  width: 1px;
+  height: 1.05rem;
+  background: linear-gradient(to bottom, hsl(var(--border)), hsl(var(--primary) / 0.55));
+}
+
+/* Arrow head for the vertical connector. */
+.flow-stage:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1.25rem);
+  z-index: 1;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1px solid hsl(var(--primary) / 0.7);
+  border-bottom: 1px solid hsl(var(--primary) / 0.7);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@media (width >= 900px) {
+  .flow-track {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+
+  .flow-stage {
+    flex: 1 1 0;
+    /* Room for the connector that sits in the gap to the right. */
+    padding-right: 2.25rem;
+  }
+
+  .flow-stage:last-child {
+    padding-right: 0;
+  }
+
+  .flow-stage:not(:last-child)::after {
+    left: auto;
+    right: 0.45rem;
+    top: 50%;
+    width: 1.35rem;
+    height: 1px;
+    background: linear-gradient(to right, hsl(var(--border)), hsl(var(--primary) / 0.55));
+    transform: translateY(-50%);
+  }
+
+  .flow-stage:not(:last-child)::before {
+    left: auto;
+    right: 0.45rem;
+    top: 50%;
+  }
+}
+
+/* ── Stack wall (components/home/pipeline/StackWall.tsx) ───────────────── *
+ * A dense brand-mark grid. Marks are muted until hover/focus so the wall
+ * reads as one texture rather than 24 competing logos. */
+.stack-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  padding: 0.85rem 0.5rem;
+  color: hsl(var(--muted-foreground));
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.stack-cell:hover {
+  color: var(--accent-text);
+  background: hsl(var(--primary) / 0.08);
+  border-color: hsl(var(--primary) / 0.45);
+}
+
+/* Collapse the 1px borders between neighbouring cells into a single grid rule. */
+.stack-grid {
+  display: grid;
+  gap: 0;
+}
+.stack-grid > * {
+  margin: 0 -1px -1px 0;
+}

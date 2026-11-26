@@ -1,0 +1,190 @@
+/* Capabilities (#skills): tile icons, desktop mind map, mobile rail tree.
+ * Hidden entrance states apply only under html.js and before data-inview,
+ * so the content is visible without JS and under reduced motion. */
+
+/* ── Tiles ─────────────────────────────────────────────────────────── */
+.skl-halo {
+  animation: skl-halo 3.6s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+.skl-dim {
+  fill: hsl(var(--primary));
+  opacity: 0.55;
+  animation: skl-base 3.6s ease-in-out infinite;
+  transition: opacity 0.3s;
+}
+.skl-tile:hover .skl-dim {
+  animation: none;
+  opacity: 0.85;
+}
+.skl-tile:hover .skl-glint {
+  animation: skl-glint 1.4s ease-in-out infinite;
+}
+.skl-tiles:not([data-inview]) .skl-halo,
+.skl-tiles:not([data-inview]) .skl-dim {
+  animation-play-state: paused;
+}
+
+@keyframes skl-halo {
+  0%,
+  to {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+@keyframes skl-base {
+  0%,
+  to {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+@keyframes skl-glint {
+  from {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(35px);
+  }
+}
+
+/* ── Desktop mind map ──────────────────────────────────────────────── */
+.skl-edge {
+  stroke-dasharray: 1 1.02;
+  stroke-dashoffset: 0;
+}
+.skl-map[data-inview] .skl-edge {
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(0.12s + var(--i) * 0.09s);
+}
+html.js .skl-map:not([data-inview]) .skl-edge {
+  stroke-dashoffset: 1.01;
+}
+
+.skl-root {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.skl-map[data-inview] .skl-root {
+  transition:
+    opacity 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html.js .skl-map:not([data-inview]) .skl-root {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.skl-map[data-inview] .skl-branch {
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(0.32s + var(--i) * 0.1s),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(0.32s + var(--i) * 0.1s);
+}
+html.js .skl-map:not([data-inview]) .skl-branch {
+  opacity: 0;
+  transform: translateX(26px);
+}
+
+/* ── Mobile rail tree ──────────────────────────────────────────────── */
+/* Branches slide in from +32px (reference); clip that transient overhang at
+   the tree instead of letting it hang past the viewport edge. */
+.skl-tree {
+  overflow-x: clip;
+}
+.skl-tree[data-inview] .skl-rail {
+  transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+html.js .skl-tree:not([data-inview]) .skl-rail {
+  transform: scaleY(0);
+}
+
+.skl-tree[data-inview] .skl-badge {
+  transition:
+    opacity 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html.js .skl-tree:not([data-inview]) .skl-badge {
+  opacity: 0;
+  transform: scale(0.85) rotate(-4deg);
+}
+
+.skl-tree[data-inview] .skl-tbranch {
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(0.22s + var(--d) * 0.13s),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(0.22s + var(--d) * 0.13s);
+}
+html.js .skl-tree:not([data-inview]) .skl-tbranch {
+  opacity: 0;
+  transform: translateX(32px);
+}
+
+.skl-tree[data-inview] .skl-haccent {
+  transition:
+    opacity 0.52s cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(0.38s + var(--d) * 0.09s),
+    transform 0.52s cubic-bezier(0.25, 0.46, 0.45, 0.94) calc(0.38s + var(--d) * 0.09s);
+}
+html.js .skl-tree:not([data-inview]) .skl-haccent {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.skl-tree[data-inview] .skl-chip {
+  --_d: calc(0.42s + var(--d) * 0.13s + var(--j) * 0.038s);
+  transition:
+    opacity 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) var(--_d),
+    transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) var(--_d);
+}
+html.js .skl-tree:not([data-inview]) .skl-chip {
+  opacity: 0;
+  transform: translateY(12px) scale(0.85);
+}
+
+/* Phones: each group previews its first chips; "+N more" (MoreToggle) sets
+   data-open on the group. JS-only, so no-JS visitors get every chip. Revealed
+   chips pop in with the same curve as the entrance, quickly staggered. */
+.skl-more {
+  display: none;
+}
+@media (width < 48rem) {
+  html.js .skl-more {
+    display: inline-flex;
+  }
+  html.js [data-tgroup]:not([data-open]) .skl-chip[data-extra] {
+    display: none;
+  }
+  .skl-tree[data-inview] [data-open] .skl-chip[data-extra] {
+    --_d: calc(var(--k) * 0.035s);
+  }
+  @starting-style {
+    html.js .skl-tree[data-inview] [data-open] .skl-chip[data-extra] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.9);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .skl-map:not([data-inview]) .skl-edge {
+    stroke-dashoffset: 0;
+  }
+  html.js .skl-map:not([data-inview]) .skl-root,
+  html.js .skl-map:not([data-inview]) .skl-branch,
+  html.js .skl-tree:not([data-inview]) .skl-rail,
+  html.js .skl-tree:not([data-inview]) .skl-badge,
+  html.js .skl-tree:not([data-inview]) .skl-tbranch,
+  html.js .skl-tree:not([data-inview]) .skl-haccent,
+  html.js .skl-tree:not([data-inview]) .skl-chip {
+    opacity: 1;
+    transform: none;
+  }
+  .skl-halo,
+  .skl-dim,
+  .skl-tile:hover .skl-glint {
+    animation: none;
+  }
+}

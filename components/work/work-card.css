@@ -1,0 +1,28 @@
+/* Perimeter trace: 2px accent rect draws around the card (700ms ease-out-quad)
+   and undraws on leave (400ms ease-in-quad). Hover/focus on mouse devices,
+   in-view (data-trace) on touch devices. --len is the measured perimeter. */
+.wc-trace {
+  opacity: 0;
+  stroke-dasharray: var(--len, 5000);
+  stroke-dashoffset: var(--len, 5000);
+  transition:
+    stroke-dashoffset 0.4s cubic-bezier(0.55, 0.085, 0.68, 0.53),
+    opacity 0.4s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+}
+
+.wc-card[data-trace] .wc-trace,
+.wc-card:focus-within .wc-trace {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (hover: hover) {
+  .wc-card:hover .wc-trace {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition-duration: 0.7s;
+    transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}

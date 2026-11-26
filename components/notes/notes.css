@@ -1,0 +1,471 @@
+/* Engineering Notes: /notes listing (nts-*) and article pages (art-*).
+ * Imported once from app/globals.css (plain global CSS, prefixed; CSS Modules
+ * are not used in this project). Values follow the reference article
+ * template (docs/reference-audit/REFERENCE_AUDIT.md §5.1). */
+
+/* ── Listing: category filter ─────────────────────────────────────────── */
+
+/* The filter needs JavaScript; without it every group is simply listed. */
+html:not(.js) .nts-filter {
+  display: none;
+}
+
+.nts-filter {
+  margin-bottom: 2.5rem;
+}
+
+.nts-filter-row {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  /* Phones: one row that scrolls inside itself, bleeding to the screen edge. */
+  margin-inline: -1.25rem;
+  padding: 0.25rem 1.25rem 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+@media (min-width: 768px) {
+  .nts-filter-row {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+
+.nts-chip {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.375rem 0.625rem 0.375rem 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  color: hsl(var(--muted-foreground));
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.nts-chip:hover {
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--foreground) / 0.5);
+}
+.nts-chip-count {
+  min-width: 1.75rem;
+  padding: 0.0625rem 0.4rem;
+  border-radius: 9999px;
+  background: hsl(var(--secondary));
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  color: hsl(var(--foreground));
+}
+.nts-chip-on,
+.nts-chip-on:hover {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.nts-chip-on .nts-chip-count {
+  /* Outline instead of a tint: the count keeps the button's own contrast. */
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: inherit;
+}
+
+.nts-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+/* Keyboard focus on a card: mouse devices get the perimeter trace
+   (.wc-card:focus-within), but touch screens trace every card in view, so the
+   focused one needs its own ring there. */
+@media (hover: none) {
+  [data-note-card]:has(a:focus-visible) {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 3px;
+  }
+}
+
+/* ── Article: header ──────────────────────────────────────────────────── */
+
+.art-eyebrow-link {
+  position: relative;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
+}
+.art-eyebrow-link::after {
+  /* 44px tall hit area without changing the line height. */
+  content: "";
+  position: absolute;
+  inset: -0.75rem -0.5rem;
+}
+.art-eyebrow-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ── Article: layout and table of contents ────────────────────────────── */
+
+@media (min-width: 1280px) {
+  .art-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 68ch) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+.art-toc-aside {
+  display: none;
+  height: 100%;
+}
+@media (min-width: 1280px) {
+  .art-toc-aside {
+    display: block;
+  }
+  .art-toc-inline {
+    display: none;
+  }
+}
+
+.art-toc {
+  position: sticky;
+  top: 2rem;
+  max-height: calc(100dvh - 4rem);
+  overflow-y: auto;
+  padding-bottom: 1rem;
+}
+.art-toc ol {
+  border-left: 1px solid hsl(var(--border));
+}
+.art-toc .art-toc-link {
+  display: block;
+  margin-left: -1px;
+  padding: 0.3rem 0 0.3rem 0.875rem;
+  border-left: 2px solid transparent;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: hsl(var(--muted-foreground));
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.art-toc .art-toc-link:hover {
+  color: hsl(var(--foreground));
+}
+.art-toc .art-toc-link[aria-current] {
+  color: var(--accent-text);
+  border-left-color: hsl(var(--primary));
+}
+
+/* Below xl: a collapsible list above the body. */
+.art-toc-inline {
+  margin-bottom: 2.5rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+}
+.art-toc-inline summary {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.art-toc-inline summary::-webkit-details-marker {
+  display: none;
+}
+.art-toc-inline summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0.25rem 0 0.25rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+.art-toc-inline[open] summary::after {
+  margin-top: 0.25rem;
+  transform: rotate(-135deg);
+}
+.art-toc-inline ol {
+  counter-reset: toc;
+  padding: 0 1rem 0.5rem;
+}
+.art-toc-inline li {
+  counter-increment: toc;
+  border-top: 1px solid hsl(var(--border));
+}
+.art-toc-inline .art-toc-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding-block: 0.375rem;
+  color: hsl(var(--muted-foreground));
+}
+.art-toc-inline .art-toc-link::before {
+  content: counter(toc, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-text);
+}
+.art-toc-inline .art-toc-link:hover {
+  color: hsl(var(--foreground));
+}
+
+/* ── Article: prose ───────────────────────────────────────────────────── */
+
+.art-prose {
+  max-width: 68ch;
+  /* Between muted and foreground: calmer than body text, higher contrast
+     than the muted token for long reading (≥ 7:1 in both modes). */
+  color: color-mix(in oklab, hsl(var(--muted-foreground)) 72%, hsl(var(--foreground)));
+  font-size: 15px;
+  line-height: 1.625;
+}
+@media (min-width: 641px) {
+  .art-prose {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+.art-prose > :first-child,
+.art-prose > .art-h2:first-child {
+  margin-top: 0;
+}
+.art-prose p {
+  margin-block: 1.25rem;
+}
+.art-prose strong {
+  font-weight: 650;
+  color: hsl(var(--foreground));
+}
+.art-prose em {
+  font-style: italic;
+}
+.art-prose a {
+  overflow-wrap: anywhere;
+}
+.art-prose .art-h2,
+.art-prose .art-h3 {
+  color: hsl(var(--foreground));
+  letter-spacing: -0.025em;
+  scroll-margin-top: 1.5rem;
+  text-wrap: balance;
+}
+.art-prose .art-h2 {
+  margin: 3.5rem 0 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 800;
+}
+.art-prose .art-h3 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+}
+.art-prose ul,
+.art-prose ol {
+  margin-block: 1.25rem;
+  padding-left: 1.5rem;
+}
+.art-prose ul {
+  list-style: disc;
+}
+.art-prose ol {
+  list-style: decimal;
+}
+.art-prose li + li {
+  margin-top: 0.625rem;
+}
+.art-prose li::marker {
+  color: hsl(var(--primary));
+}
+.art-prose ol > li::marker {
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.art-icode {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: hsl(var(--secondary));
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: hsl(var(--foreground));
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Callouts: Note / Tip on the accent tint (reference note style), Warning in
+   strong neutral so it never depends on the chosen accent, Illustrative
+   example dashed to mark it as hypothetical. Each one also has a text label. */
+.art-callout {
+  margin-block: 1.75rem;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid hsl(var(--primary) / 0.6);
+  background: hsl(var(--primary) / 0.05);
+}
+.art-callout-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.375rem !important;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.art-callout-body {
+  margin: 0 !important;
+}
+.art-callout[data-kind="tip"] {
+  background: hsl(var(--primary) / 0.08);
+}
+.art-callout[data-kind="warning"] {
+  border: 1px solid hsl(var(--foreground) / 0.18);
+  border-left: 4px solid hsl(var(--foreground) / 0.85);
+  background: hsl(var(--secondary));
+}
+.art-callout[data-kind="warning"] .art-callout-label {
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+.art-callout[data-kind="example"] {
+  border: 1px dashed hsl(var(--muted-foreground) / 0.6);
+  background: transparent;
+}
+.art-callout[data-kind="example"] .art-callout-label {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Tables scroll inside their own box on narrow screens. */
+.art-table {
+  margin-block: 1.75rem;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid hsl(var(--border));
+  overscroll-behavior-x: contain;
+}
+.art-table:focus-visible {
+  outline-offset: -2px;
+}
+.art-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875em;
+  line-height: 1.45;
+}
+.art-table th,
+.art-table td {
+  min-width: 8.5rem;
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid hsl(var(--border));
+}
+.art-table thead th {
+  border-top: 0;
+  background: hsl(var(--secondary));
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+.art-table tbody th {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+.art-table tbody tr:nth-child(even) {
+  background: hsl(var(--secondary) / 0.4);
+}
+
+/* Code blocks: language bar + copy button, then a pre that scrolls sideways
+   inside the block. Sugar-high token colours map to site tokens, so they
+   follow the colour mode and all six accents. */
+.art-code {
+  --sh-keyword: var(--accent-text);
+  --sh-string: color-mix(in oklab, var(--accent-text) 55%, hsl(var(--foreground)));
+  --sh-entity: color-mix(in oklab, var(--accent-text) 35%, hsl(var(--foreground)));
+  --sh-class: hsl(var(--foreground));
+  --sh-property: color-mix(in oklab, hsl(var(--foreground)) 82%, hsl(var(--muted-foreground)));
+  --sh-identifier: hsl(var(--foreground));
+  --sh-jsxliterals: hsl(var(--foreground));
+  --sh-sign: hsl(var(--muted-foreground));
+  --sh-comment: hsl(var(--muted-foreground));
+  --sh-space: inherit;
+  margin-block: 1.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5625rem;
+  background: hsl(var(--card));
+  overflow: hidden;
+}
+.art-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.25rem 0 1.25rem;
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary) / 0.5);
+  color: hsl(var(--muted-foreground));
+}
+.art-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border-radius: 9999px;
+  color: hsl(var(--muted-foreground));
+  transition: color 0.15s;
+}
+.art-copy:hover,
+.art-copy[data-state="copied"] {
+  color: var(--accent-text);
+}
+.art-copy:focus-visible {
+  outline-offset: -4px;
+}
+.art-pre {
+  margin: 0;
+  padding: 1rem 1.25rem 1.125rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.3rem;
+  letter-spacing: 0.01em;
+  color: hsl(var(--foreground) / 0.9);
+  tab-size: 2;
+  font-variant-ligatures: none;
+}
+.art-pre:focus-visible {
+  outline-offset: -2px;
+}
+.art-pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font: inherit;
+}
+.art-pre .sh__token--comment {
+  font-style: italic;
+}
+.art-pre .sh__token--keyword {
+  font-weight: 500;
+}

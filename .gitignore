@@ -12,9 +12,14 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
 
 # next.js
 /.next/
+/.next-e2e/
 /out/
 
 # production
@@ -39,3 +44,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Code git worktrees (each is a full copy of this repo).
+# Scoped to /worktrees so a committed .claude/settings.json or skill still works.
+/.claude/worktrees/
+
+# Design-audit working material (screenshots and notes of the reference site
+# this layout was studied against). Kept locally; not part of the portfolio.
+/docs/reference-audit/

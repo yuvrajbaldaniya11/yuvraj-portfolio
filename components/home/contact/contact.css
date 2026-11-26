@@ -1,0 +1,22 @@
+/* Per-character headline reveal: rise .85em + scale .85 → 1, 750ms outExpo, 26ms stagger. */
+.ctc-char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+.ctc-split[data-inview] .ctc-char {
+  --_d: calc(var(--start, 0s) + var(--c) * 26ms);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--_d),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--_d);
+}
+html.js .ctc-split:not([data-inview]) .ctc-char {
+  opacity: 0;
+  transform: translateY(0.85em) scale(0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .ctc-split:not([data-inview]) .ctc-char {
+    opacity: 1;
+    transform: none;
+  }
+}

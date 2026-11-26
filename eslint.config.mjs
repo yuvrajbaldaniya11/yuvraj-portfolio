@@ -12,6 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Playwright build and reports.
+    ".next-e2e/**",
+    "test-results/**",
+    "playwright-report/**",
+    // Claude Code keeps git worktrees here. Each one is a full copy of this
+    // repo, so without this eslint lints the project two or more times over
+    // (and reports its build output as errors).
+    ".claude/**",
   ]),
 ]);
 

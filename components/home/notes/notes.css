@@ -1,0 +1,26 @@
+/* Engineering notes carousel: left-to-right clip wipe + cover settle on entry. */
+.nts-track[data-inview] .nts-card {
+  transition: clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.13s);
+}
+html.js .nts-track:not([data-inview]) .nts-card {
+  clip-path: inset(0% 100% 0% 0%);
+}
+.nts-card {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.nts-track[data-inview] .nts-thumb {
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.13s);
+}
+html.js .nts-track:not([data-inview]) .nts-thumb {
+  transform: scale(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .nts-track:not([data-inview]) .nts-card {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+  html.js .nts-track:not([data-inview]) .nts-thumb {
+    transform: none;
+  }
+}
