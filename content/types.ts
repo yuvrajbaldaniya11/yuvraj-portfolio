@@ -22,6 +22,35 @@ export type ProjectLink = {
   href: string;
 };
 
+/**
+ * One captured app screen under /public/projects/<slug>/ (720px wide WebP).
+ * Captured from the running app (web build at iPhone size, or a device for the
+ * native-only builds) or, when `screenshotSource` is "design", exported from
+ * the app's own design file.
+ */
+export type AppScreen = {
+  src: string;
+  /** What the screen shows, in plain words. Used as the image's alt text. */
+  alt: string;
+  /** First-run screens (onboarding, login, setup) versus the app itself. */
+  kind: "onboarding" | "feature";
+  width: number;
+  height: number;
+  /**
+   * "none" for store-listing art that already draws its own device and
+   * caption: shown at its own ratio as a rounded card, without a phone frame.
+   * "browser" for a web page (a storefront or admin panel): shown in a browser
+   * frame in its own strip, never in the phone previews. Default "phone".
+   */
+  frame?: "phone" | "none" | "browser";
+  /**
+   * Strip the screen is listed under on the case study, for a project with
+   * several apps or panels ("Delivery partner app", "Admin panel"). Without
+   * it, screens are split into Onboarding and Features.
+   */
+  group?: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -57,7 +86,26 @@ export type Project = {
    * null → a two-letter monogram is generated instead.
    */
   icon: string | null;
-  screenshots: string[];
+  /** Onboarding first, then features. Empty → no screens are shown. */
+  screenshots: AppScreen[];
+  /**
+   * Where `screenshots` come from. "design" means the app's design file, not
+   * the built app; "store" means the app's published store listing. Either is
+   * labelled as such wherever the screens are shown. Default "app".
+   */
+  screenshotSource?: "app" | "design" | "store";
+  /** Where the screens come from, in a sentence, when the source alone does not say it (mixed sources). */
+  screenshotNote?: string;
+  /** Background of the app's preview panel: a dark tone of the app's own brand colour. */
+  tint?: string;
+  /** Shown in the home "App previews" stack (needs at least three screenshots). */
+  showcase?: boolean;
+  /**
+   * Which three `screenshots` (by index) the fanned preview shows: left, centre
+   * (the hero, drawn on top) and right. Default: first onboarding screen, then
+   * the first two feature screens.
+   */
+  previewScreens?: [number, number, number];
   liveUrl: string | null;
   storeUrls: { playStore: string | null; appStore: string | null };
   repoUrls: ProjectLink[];

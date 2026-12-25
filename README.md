@@ -51,12 +51,14 @@ All personal content is in `content/`. Components only read from there.
 |---|---|
 | `content/site.ts` | Name, role, email, location, hero text, taglines, stats, social links, resume path, portrait, availability pill |
 | `content/experience.ts` | Jobs and education |
-| `content/projects.ts` | 29 apps and projects: store links, publisher, release state (`storeStatus`), icons, tags, `needsVerification` flags |
+| `content/projects.ts` | 35 apps and projects: store links, publisher, release state (`storeStatus`), icons, tags, `needsVerification` flags |
 | `content/skills.ts` | Skill groups (the Firebase group drives the Firebase stat, and the total drives the "N tools in daily use" badge) |
 | `content/pipeline.ts` | The "How I Ship" section: capability cards, the release-flow nodes and the six build steps |
 | `content/notes.ts` | Engineering Notes metadata: title, summary, category, tags, `featured` (shown in the home carousel) |
 | `content/notes/<slug>.md` | Article bodies. The supported Markdown and the required sections are in `content/notes/README.md` |
-| `public/apps/` | App icons downloaded from the store listings by `npm run fetch:icons` |
+| `content/screens.ts` | Captured app screens per project (onboarding and features), shown in the home app previews, the work cards and the case studies |
+| `public/apps/` | App icons: downloaded from the store listings by `npm run fetch:icons`, or taken from the app's repo |
+| `public/projects/<slug>/` | App screens (720px WebP) |
 | `public/resume/yuvrajbaldaniya.pdf` | Resume download (redacted; no address or phone) |
 
 To add an article:

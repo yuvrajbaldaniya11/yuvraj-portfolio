@@ -3,7 +3,7 @@
 
 /* ── Flow diagram (components/home/pipeline/FlowDiagram.tsx) ───────────── *
  * Below 900px the stages stack and the connector points down; from 900px the
- * stages sit in a row and the connector points right. Connectors are
+ * stages sit in a row and the connector points right, level with the middle of the cards. Connectors are
  * ::after pseudo-elements, so they carry no text and never reach the a11y
  * tree. The arrow is a 1px rule plus a rotated chevron built from two borders. */
 .flow-track {
@@ -46,12 +46,28 @@
     flex-direction: row;
     align-items: center;
     gap: 0;
+    /* Room for the stage numbers, which sit above their cards (below). */
+    padding-top: 1.75rem;
   }
 
   .flow-stage {
     flex: 1 1 0;
     /* Room for the connector that sits in the gap to the right. */
     padding-right: 2.25rem;
+  }
+
+  /* The number sits above the cards, out of flow, so the stage's box is just its
+     cards and the connector at top: 50% meets the middle of the card, not a
+     point between the number and the card. */
+  .flow-num {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 2.25rem;
+  }
+
+  .flow-stage:last-child .flow-num {
+    right: 0;
   }
 
   .flow-stage:last-child {
@@ -68,10 +84,14 @@
     transform: translateY(-50%);
   }
 
+  /* Arrow head pointing right: top and right borders, tip on the rule's end. */
   .flow-stage:not(:last-child)::before {
     left: auto;
-    right: 0.45rem;
+    right: 0.5rem;
     top: 50%;
+    border-bottom: 0;
+    border-top: 1px solid hsl(var(--primary) / 0.7);
+    transform: translateY(-50%) rotate(45deg);
   }
 }
 

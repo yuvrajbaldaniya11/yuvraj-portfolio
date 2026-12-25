@@ -2,20 +2,11 @@ import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/content/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PillButton } from "@/components/ui/PillButton";
-import { WorkGrid } from "@/components/work/WorkGrid";
+import { AppCarousel } from "@/components/home/AppCarousel";
+import { AppPreviews } from "@/components/home/AppPreviews";
 
-// Reference rhythm, repeated every four cards: 7/5 then 6/6 on lg. One column
-// below 900px (WorkGrid: two ~336px cards are too narrow for the action row);
-// from 900px the first two of each group span both columns.
-const SPANS = [
-  "min-[900px]:col-span-2 lg:col-span-7",
-  "min-[900px]:col-span-2 lg:col-span-5",
-  "lg:col-span-6",
-  "lg:col-span-6",
-];
-
-/** Cards shown before "View more". The rest stay rendered but hidden. */
-const INITIAL = 8;
+/** Apps with real screens, shown first as the reference's stacked preview cards. */
+const showcase = projects.filter((p) => p.showcase && p.screenshots.length >= 3);
 
 export function SelectedWork() {
   return (
@@ -25,16 +16,17 @@ export function SelectedWork() {
           number={2}
           title="Selected Work"
           titleId="projects-title"
-          subtitle={`${INITIAL} of the ${projects.length} apps and projects I've worked on — open the rest below.`}
+          subtitle={`Real screens from ${showcase.length} of my apps — onboarding and features, captured from each build. Then all ${projects.length} apps and projects.`}
         />
-        <WorkGrid
+        <AppPreviews projects={showcase} />
+
+        <h3 className="mono-label mb-6 mt-20 text-muted-foreground md:mt-28">
+          Every app and project · {projects.length} in all · swipe or pick one below
+        </h3>
+        <AppCarousel
           projects={projects}
-          spans={SPANS}
-          leadEvery={4}
-          initialCount={INITIAL}
-          className="lg:grid-cols-12"
-          /* Sits next to "View more". Also a real link: that toggle needs JS,
-             this works without it. */
+          /* Every case study in a plain list, for anyone who would rather not browse
+             phone by phone. */
           actions={
             <PillButton href="/works" variant="secondary" className="px-5 sm:px-8" icon={<ArrowUpRight aria-hidden="true" className="size-4" />}>
               All case studies

@@ -484,9 +484,9 @@ html:not(.js) [data-menu-toggle] {
    scrollbar barely move on the first scroll-through. `auto` keeps the real
    size once a section has rendered. Re-measure when section content changes. */
 #pipeline { --cis: 6050px; }
-#projects { --cis: 3560px; }
+#projects { --cis: 8790px; }
 #apps { --cis: 1240px; }
-#all-work { --cis: 2200px; }
+#all-work { --cis: 2080px; }
 #skills { --cis: 3040px; }
 #experience { --cis: 1630px; }
 #notes { --cis: 990px; }
@@ -495,7 +495,8 @@ html:not(.js) [data-menu-toggle] {
 #contact { --cis: 1240px; }
 @media (max-width: 359px) {
   #pipeline { --cis: 6620px; }
-  #projects { --cis: 4330px; }
+  #projects { --cis: 9080px; }
+  #all-work { --cis: 2180px; }
   #apps { --cis: 1430px; }
   #skills { --cis: 3570px; }
   #experience { --cis: 1850px; }
@@ -504,10 +505,9 @@ html:not(.js) [data-menu-toggle] {
 }
 @media (min-width: 641px) {
   #pipeline { --cis: 4950px; }
-  /* Work grid is one column until 900px (WorkGrid). */
-  #projects { --cis: 3890px; }
+  #projects { --cis: 10950px; }
   #apps { --cis: 1010px; }
-  #all-work { --cis: 2400px; }
+  #all-work { --cis: 2590px; }
   #skills { --cis: 3140px; }
   #experience { --cis: 1450px; }
   #notes { --cis: 1080px; }
@@ -518,7 +518,8 @@ html:not(.js) [data-menu-toggle] {
 @media (min-width: 900px) {
   /* The release-flow diagram turns into a single row here (pipeline.css). */
   #pipeline { --cis: 4130px; }
-  #projects { --cis: 3130px; }
+  #projects { --cis: 10700px; }
+  #all-work { --cis: 2420px; }
   #apps { --cis: 930px; }
   #skills { --cis: 2890px; }
   #experience { --cis: 1240px; }
@@ -526,7 +527,8 @@ html:not(.js) [data-menu-toggle] {
 }
 @media (min-width: 1024px) {
   #pipeline { --cis: 3600px; }
-  #projects { --cis: 2380px; }
+  #projects { --cis: 8400px; }
+  #all-work { --cis: 2140px; }
   #apps { --cis: 840px; }
   #skills { --cis: 1520px; }
   #notes { --cis: 1130px; }
@@ -535,9 +537,9 @@ html:not(.js) [data-menu-toggle] {
 }
 @media (min-width: 1280px) {
   #pipeline { --cis: 3060px; }
-  #projects { --cis: 2190px; }
+  #projects { --cis: 7520px; }
   #apps { --cis: 780px; }
-  #all-work { --cis: 2430px; }
+  #all-work { --cis: 1860px; }
   #skills { --cis: 1910px; }
   #experience { --cis: 1260px; }
   #notes { --cis: 1060px; }

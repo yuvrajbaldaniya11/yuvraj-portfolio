@@ -177,40 +177,60 @@ test.describe("work flow", () => {
     await expect(page.getByRole("link", { name: cardAction("Case study", first.title) })).toBeVisible();
   });
 
-  test("home Selected Work shows 8, then the rest behind View more", async ({ page }) => {
+  test("home Selected Work carousel reaches every project from its dock", async ({ page }) => {
     await gotoReady(page, "/");
     const section = page.locator("#projects");
-    const cards = section.getByRole("link", { name: /^Case study\s*:/ });
+    const dock = section.getByRole("group", { name: "Choose an app" });
+    const caseStudy = section.getByRole("link", { name: /^Case study\s*:/ });
 
-    // Collapsed: exactly the first 8 projects, in content order.
-    await expect(cards).toHaveCount(8);
-    for (const p of projects.slice(0, 8)) {
-      await expect(
-        section.getByRole("link", { name: cardAction("Case study", p.title) }),
-        p.title,
-      ).toHaveAttribute("href", `/works/${p.slug}`);
-    }
+    // One dock button per project, in content order; one app is shown at a time.
+    await expect(dock.getByRole("button")).toHaveCount(projects.length);
+    await expect(caseStudy).toHaveCount(1);
 
-    const more = section.getByRole("button", { name: /View more/ });
-    await expect(more).toHaveAttribute("aria-expanded", "false");
-    await more.click();
-
-    // Expanded: every project is reachable.
-    await expect(cards).toHaveCount(projects.length);
-    await expect(section.getByRole("button", { name: /Show less/ })).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
     for (const p of projects) {
-      await expect(
-        section.getByRole("link", { name: cardAction("Case study", p.title) }),
-        p.title,
-      ).toHaveAttribute("href", `/works/${p.slug}`);
+      const btn = dock.getByRole("button", { name: p.title, exact: true });
+      await btn.click();
+      await expect(btn).toHaveAttribute("aria-pressed", "true");
+      await expect(section.getByRole("link", { name: cardAction("Case study", p.title) }), p.title).toHaveAttribute(
+        "href",
+        `/works/${p.slug}`,
+      );
     }
+  });
 
-    // Collapsing hides them again.
-    await section.getByRole("button", { name: /Show less/ }).click();
-    await expect(cards).toHaveCount(8);
+  test("home Selected Work carousel moves with Next, Previous and the arrow keys", async ({ page }) => {
+    await gotoReady(page, "/");
+    const section = page.locator("#projects");
+    const shown = (title: string) => section.getByRole("link", { name: cardAction("Case study", title) });
+
+    await section.getByRole("button", { name: "Next app" }).click();
+    await expect(shown(projects[1].title)).toBeVisible();
+    await section.getByRole("button", { name: "Previous app" }).click();
+    await expect(shown(projects[0].title)).toBeVisible();
+    // Wraps around from the first to the last.
+    await section.getByRole("button", { name: "Previous app" }).click();
+    await expect(shown(projects[projects.length - 1].title)).toBeVisible();
+
+    const stage = section.locator('[aria-roledescription="carousel"]');
+    await stage.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(shown(projects[0].title)).toBeVisible();
+  });
+
+  test("home Selected Work filters by release state", async ({ page }) => {
+    await gotoReady(page, "/");
+    const section = page.locator("#projects");
+    const dock = section.getByRole("group", { name: "Choose an app" });
+    const incoming = projects.filter((p) => p.storeStatus === "incoming");
+
+    const filter = section.getByRole("button", { name: /^Incoming\b/ });
+    await filter.click();
+    await expect(filter).toHaveAttribute("aria-pressed", "true");
+    await expect(dock.getByRole("button")).toHaveCount(incoming.length);
+    await expect(section.getByRole("link", { name: cardAction("Case study", incoming[0].title) })).toBeVisible();
+
+    await section.getByRole("button", { name: /^All\b/ }).click();
+    await expect(dock.getByRole("button")).toHaveCount(projects.length);
   });
 
   test("home Selected Work links through to the full work index", async ({ page }) => {

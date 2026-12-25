@@ -28,7 +28,7 @@ export const metadata = buildMetadata({
   type: "profile",
 });
 
-const SELECTED = ["unifiedclubs", "task-manager", "scaniz", "candlestick", "docscanner", "worldclock"]
+const SELECTED = ["unifiedclubs", "scaniz", "candlestick", "docscanner", "worldclock", "task-manager"]
   .map(getProject)
   .filter((p) => p !== undefined);
 
@@ -36,7 +36,6 @@ const group = (title: string) => skills.find((g) => g.title === title)?.items ??
 /** Mid-sentence casing for plain multi-word phrases ("Server-side architecture"); names and acronyms stay as-is. */
 const inSentence = (items: string[]) =>
   items.map((s) => (/^[A-Z][a-z-]*( [a-z][a-z-]*)+$/.test(s) ? s[0].toLowerCase() + s.slice(1) : s));
-const taskManager = getProject("task-manager");
 
 
 export default function AboutPage() {
@@ -63,18 +62,7 @@ export default function AboutPage() {
             took from UI/UX design integration through development to store deployment.
           </p>
           <p>
-            On the backend I work with {joinList(inSentence(group("Backend")))}
-            {taskManager && (
-              <>
-                {" "}
-                — for example the{" "}
-                <Link href={`/works/${taskManager.slug}`} className={proseLink}>
-                  {taskManager.title}
-                </Link>{" "}
-                project, an Expo client backed by an Express API with MongoDB and JWT authentication
-              </>
-            )}
-            .
+            On the backend I work with {joinList(inSentence(group("Backend")))}.
           </p>
           <p>
             Across the app portfolio I integrate Firebase: {joinList(group("Firebase"))}. I also handle release

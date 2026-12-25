@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 import { Stagger } from "@/components/motion/Stagger";
 import { useInViewAttribute } from "@/components/motion/useInViewAttribute";
 import { TechChip } from "@/components/ui/TechChip";
+import { ScreenFan } from "./ScreenFan";
+import { previewTrio } from "./PhoneScreen";
 
 export type WorkCardProps = {
   project: Project;
@@ -114,6 +116,17 @@ export function WorkCard({ project, index, total, onDetails, lead = false, class
         >
           {num}
         </span>
+
+        {/* Apps with real screens get a strip of three phones peeking up from
+            the bottom of a panel in the app's colour. */}
+        {previewTrio(project) && (
+          <div
+            className="screen-panel relative -mx-7 -mt-7 mb-7 h-44 overflow-hidden border-b border-border md:@min-[420px]:-mx-9 md:@min-[420px]:-mt-9 md:@min-[420px]:mb-9 md:@min-[420px]:h-52"
+            style={{ "--tint": project.tint } as CSSProperties}
+          >
+            <ScreenFan project={project} className="absolute inset-x-0 top-8 mx-auto max-w-[380px] px-6" sizes="130px" />
+          </div>
+        )}
 
         <span className="mono-label relative text-accent">
           P·{num}

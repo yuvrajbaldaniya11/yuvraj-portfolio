@@ -56,9 +56,8 @@ Each project's `needsVerification` list drives the "More details coming soon." l
 | All 16 | Screenshots |
 | All except Task Manager | Year and store links |
 | Scaniz | Confirm the "QR Scanner" codebase is the published Scaniz app |
-| Spill It | Game engine and tech tags |
 | Password Manager | Feature summary, including the encryption and storage approach |
-| DocScanner, MoneyTracker, WorldClock, Auto Clicker, Truth or Dare, Pickup Line Generator, Daily Hacks, Photo & Video Resizer | Feature summary and tech tags |
+| LoveJoy, DocScanner, MoneyTracker, WorldClock, Auto Clicker, Truth or Dare, Pickup Line Generator, Daily Hacks, Photo & Video Resizer | Feature summary and tech tags |
 | UnifiedClubs | Feature summary |
 | Prank Sound | Tech tags |
 
@@ -80,22 +79,63 @@ How to add each item:
 The home page now follows that site's section architecture. Three new sections are built and wired but are waiting on
 owner-supplied data; each one degrades honestly in the meantime rather than inventing anything.
 
-### 1. Screenshots — fill the case-study pages
+### 1. Screenshots — app previews and case studies
 
-Every project's `screenshots` array is still empty, so no case study shows a
-Screenshots section.
+Filled on 2026-12-24 and 2026-12-25 for 34 projects (256 screens). They drive three places:
 
-To add them for a project:
-1. Put captures under `/public/projects/<slug>/`.
-2. List them in that project's `screenshots` array in `content/projects.ts`.
+- **Home `#projects`: App previews.** The reference's "Selected work" stack: one card per app with `showcase: true`,
+  sticky from lg, the covered card shrinking to 94% and dimming as the next slides over it, and three phones fanned in
+  the app's colour (`tint`) on the right. Order and choice of the three screens: `previewScreens` (left, centre,
+  right). Components: `components/home/AppPreviews.tsx`, `components/work/ScreenFan.tsx`.
+- **Work cards** (home grid and `/works`): a strip of the same three phones on top of the card.
+- **Case study `/works/<slug>`:** the screens replace the generated cover — logo, a phone that pages through every
+  screen (pauses on hover, focus, reduced motion and the Pause switch), then "Onboarding" and "Features" strips with a
+  caption per screen. Component: `components/work/PhoneCycler.tsx`.
 
-With store links now in place, the quickest source is each app's own listing.
+The list of screens is `content/screens.ts` (path, alt text, onboarding or feature, size). Files are 720px-wide WebP
+under `/public/projects/<slug>/`, status and navigation bars cropped.
 
-> The "At Phone Size" section that used to render these in phone frames was
-> **removed on the owner's instruction (2026-11-26)**. Its components
-> (`PhoneScreens`, `PhoneFrame`, `PhonePoster`, `PhoneShowcase`, `screens.css`)
-> were deleted. `screenshots` is still used by the case-study pages, so keep
-> filling it.
+| App | Source of the screens |
+|---|---|
+| Candlestick & Virtual Trading, Candlewise Y2K, Candlestick Charts – Trading, Candlestick Patterns – Trading, Trailhead | Expo web build run locally, captured at iPhone size (390×844 @3x) |
+| Milan | Same, in the app's built-in demo mode, so every Star, chat and balance is demo data |
+| Candlestick | Released Android app on a test phone, offline so no ads show (no web build: React Native CLI) |
+| Calendar Planner | The app's own QA captures (`docs/evidence` in its repo), test data only |
+| Social Media Blocker | Its Figma design exports, labelled "from the design file" everywhere they show (`screenshotSource: "design"`) |
+| LoveJoy, DocScanner, MoneyTracker, WorldClock, Auto Clicker, Photo & Video Resizer, Password Manager, Candlestick Expo — Dark Mode | Frames the owner exported from the "Avatari Apps (Copy)" Figma file on 2026-12-25, also `screenshotSource: "design"`. MoneyTracker, WorldClock, Candlestick Dark, the Password Manager home and LoveJoy's onboarding came out at 1x (375–390px wide), so they look softer than the 720px ones: re-export those frames at 2x and drop them in under the same file names to sharpen them. Names, photos and logins on them are the designs' placeholder content; LoveJoy's chat, partner-account and profile screens were left out because they show a person's name or user names |
+| Evergreen Basket | Customer app: the plain app screens from its Google Play listing. Delivery partner app: its own listing ("Evergreenbasket partner"), the partner's name blurred. Both in the phone frame, in their own strips (`group`). Admin, seller and storefront web screens still to come: they need a sign-in to the live panels (the source repo `GloseryApp---10-Minute-Deliveries` is empty), and are then added with `frame: "browser"` |
+| Scaniz, Pickup Lines, Truth or Dare, Prank Sound, Messages, Lobby | Their Google Play listing art, which already draws a device and a caption, so it is shown as plain cards (`frame: "none"` per screen, `screenshotSource: "store"`). Duplicate tablet uploads were dropped, and so was Scaniz's "My codes" screen, which shows a phone number |
+| Taali | Its live site at iPhone size, signed in by the owner in a separate browser profile (the build is private behind sign-in). Admin pages left out: they name each song's source. Icon from the site's web manifest |
+| TicTacToe | Its dev build on the owner's test phone (vivo), the JS served by Metro from a scratch copy of the repo; robot opponent and the player's own stats only |
+| Contacts V1, V2, V3, Message App V2, Messenger V3 | Their builds on the same phone, inside a temporary Android user created for the capture and deleted afterwards, holding only 20 made-up contacts (555-01xx numbers, example.com emails). The owner's own contacts and messages were never on screen. Messenger V3 runs in its own demo mode (the app's fictional fixtures, never the phone's SMS store). Message App V2 has no demo mode: a debug build from a scratch copy, under a separate package id (`com.hippo.messages.capture`) and never given SMS permission, swapped its native SMS module for made-up conversations; its intro screens are from the installed build. The repos were not changed |
+| This Portfolio | The dev server at iPhone size, dark theme |
+| Daily Hacks, UnifiedClubs | Their repos (VrajGaudani on GitHub; React Native CLI, no web build) run on Expo web through react-native-web in a scratch copy, with web stand-ins for the gradient and icon modules. The repos were not changed. Names, events and posts are the apps' own placeholder data |
+
+Store listings were downloaded locally (never hotlinked) and only the phone screenshots were kept. Candlestick and
+Candlestick & Virtual Trading keep their own captures; their store art is newer marketing and was not added. Note the
+Virtual Trading listing says "150+ lessons" and "15+ languages" while the code has 66 lessons: confirm which is current
+before quoting either.
+
+Evergreenbasket.com could not be captured past its location sheet: on 2026-12-24 it answered "We are not available at
+this location" for every Delhi-NCR point tried, so its storefront shows no products.
+
+Still without screens: Task Manager.
+- Task Manager (Expo, no web dependencies) needs its back end to show more than a login screen.
+Contacts V3 uses its store feature graphic as the cover.
+
+To add screens for a project: put the files under `/public/projects/<slug>/`, list them in `content/screens.ts`, point
+the project's `screenshots` at them, and set `tint` (and `showcase` / `previewScreens` for the home stack).
+
+> The old "At Phone Size" section (auto-panning phone, removed on the owner's instruction 2026-11-26) is **not** back.
+> The previews above follow the reference's "Selected work" cards instead.
+
+**App icons** for the new and existing workspace apps were taken from each repo (`assets/icon.png`, or the Android
+launcher icon); Taali's from its site's web manifest, Password Manager's from its repo. **Placeholder logos**
+(2026-12-25, owner: "simple logo for now, change later"): Milan, Social Media Blocker, This Portfolio, Daily Hacks and
+UnifiedClubs, and DocScanner, MoneyTracker, WorldClock, Photo & Video Resizer and Candlestick Expo — Dark Mode, and LoveJoy, use a
+simple mark drawn for the portfolio (`/public/apps/<slug>.png`); replace the file to swap it. Auto Clicker's logo is
+the app-icon artwork from its Figma page. TicTacToe's logo is the repo's own `src/assets/LogoIcon.svg` on a
+dark purple tile, because its launcher icon is still the default template one.
 
 ### 2. Store URLs and app icons — fills in `#apps` (The App Portfolio)
 
@@ -194,14 +234,17 @@ feature summary are flagged in `needsVerification`; nothing was invented for the
 - **Candlestick & Virtual Trading** was supplied as a bare store link. The
   listing gives the name; its launch year, feature summary and tech tags are
   flagged, and nothing beyond the name was assumed.
-- **Four projects are absent from the tracker**: UnifiedClubs, Spill It, Daily
-  Hacks and Task Manager. Their `storeStatus` is `null` and release state is
-  flagged. Confirm whether Spill It and Daily Hacks were ever released.
+- **Three projects are absent from the tracker**: UnifiedClubs, Daily Hacks and
+  Task Manager. Their release state is flagged. Confirm whether Daily Hacks was
+  ever released. (Spill It was removed from the portfolio on 2026-12-25 at the
+  owner's request.)
 - **Publisher accounts** (RandomHub, Star link Apps, Bond Play Studio, Hippo Tech
   Apps) are recorded in each project's `publisher` field but are not shown on the
   site yet. Tell me if you want them surfaced.
-- **Screenshots** are still missing for every app — see section 1 above. With
-  store links now in place, grabbing the listing screenshots is the quickest win.
+- **Screenshots**: 21 of 36 projects have them, every live store app included —
+  see section 1 above for the 15 still without.
+- **Task Manager** is listed last everywhere and never highlighted (owner, 2026-12-24): it is the last entry in
+  `content/projects.ts`, `featured: false`, last in the About page's picks, and no longer named in the About prose.
 
 
 ---

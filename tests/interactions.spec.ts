@@ -158,11 +158,15 @@ test.describe("project details modal", () => {
     await expect(trigger).toBeFocused();
   });
 
-  test("close button and home grid", async ({ page }) => {
+  test("close button and home carousel", async ({ page }) => {
     await gotoReady(page, "/");
     const featured = projects.filter((p) => p.featured);
-    const trigger = page.getByRole("button", { name: cardAction("Details", featured[1].title) });
-    await trigger.scrollIntoViewIfNeeded();
+    const section = page.locator("#projects");
+    // The carousel shows one app at a time: pick it from the dock first.
+    const pick = section.getByRole("group", { name: "Choose an app" }).getByRole("button", { name: featured[1].title, exact: true });
+    await pick.scrollIntoViewIfNeeded();
+    await pick.click();
+    const trigger = section.getByRole("button", { name: cardAction("Details", featured[1].title) });
     await trigger.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toHaveAccessibleName(featured[1].title);

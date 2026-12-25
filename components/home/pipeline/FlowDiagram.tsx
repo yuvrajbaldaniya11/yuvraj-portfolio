@@ -22,7 +22,7 @@ export function FlowDiagram() {
         <ol className="flow-track">
           {stages().map((group, i) => (
             <li key={i} className="flow-stage">
-              <span className="mono-label mb-2 block text-center uppercase text-muted-foreground min-[900px]:text-center">
+              <span className="flow-num mono-label mb-2 block text-center uppercase text-muted-foreground">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="flex flex-col gap-2">
