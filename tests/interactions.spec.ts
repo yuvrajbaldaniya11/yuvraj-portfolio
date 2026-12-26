@@ -237,38 +237,33 @@ test.describe("home widgets", () => {
     await expect(h1(page)).toHaveText("Engineering Notes");
   });
 
-  test("Guess the App quiz plays eight rounds and ends on the profile card", async ({ page }) => {
+  test("App Dash starts, pauses, resumes and ends with Play again", async ({ page }) => {
     await gotoReady(page, "/");
     const game = page.locator("#games");
-    await game.scrollIntoViewIfNeeded();
+    const stage = game.locator(".ad-stage");
+    await stage.scrollIntoViewIfNeeded();
+    await expect(stage).toHaveAttribute("data-phase", "ready");
+
     await game.getByRole("button", { name: "Play" }).click();
+    await expect(stage).toHaveAttribute("data-phase", "run");
+    await expect(stage).toBeFocused();
 
-    const score = game.locator(".aq-score");
-    let expected = 0;
-    let streak = 0;
-    for (let round = 1; round <= 8; round++) {
-      await expect(game.locator(".aq-top")).toContainText(`${round}/8`);
-      const answers = game.getByRole("list", { name: "Answers" }).getByRole("button");
-      await expect(answers).toHaveCount(4);
-      // Pick the first answer: exactly one answer is then marked right, and the score follows.
-      await answers.first().click();
-      await expect(answers.and(page.locator("[data-state=right]"))).toHaveCount(1);
-      const right = (await answers.first().getAttribute("data-state")) === "right";
-      streak = right ? streak + 1 : 0;
-      if (right) expected += 100 + 20 * (streak - 1);
-      await expect(score).toContainText(String(expected));
-      const next = game.getByRole("button", { name: round < 8 ? "Next" : "See my score" });
-      await expect(next).toBeFocused();
-      await next.click();
-    }
+    await game.getByRole("button", { name: "Pause" }).click();
+    await expect(stage).toHaveAttribute("data-phase", "paused");
+    await game.getByRole("button", { name: "Resume" }).first().click();
+    await expect(stage).toHaveAttribute("data-phase", "run");
 
-    await expect(game.getByText("Your score")).toBeVisible();
-    await expect(game.locator(".aq-done")).toContainText(String(expected));
-    await expect(game.getByRole("link", { name: "Get in touch" })).toHaveAttribute("href", "#contact");
-    await expect(game.getByRole("link", { name: "See my apps" })).toHaveAttribute("href", "#projects");
-    await game.getByRole("button", { name: "Play again" }).click();
-    await expect(game.locator(".aq-top")).toContainText("1/8");
-    await expect(score).toContainText("0");
+    // Without jumping, the first bug ends the run within a few seconds.
+    await expect(stage).toHaveAttribute("data-phase", "over", { timeout: 20_000 });
+    await expect(game.getByRole("button", { name: "Play again" })).toBeVisible();
+    await expect(game.locator("dl")).not.toContainText("–");
+
+    // Space restarts while the game has focus, without scrolling the page.
+    await stage.focus();
+    const y = await page.evaluate(() => window.scrollY);
+    await page.keyboard.press("Space");
+    await expect(stage).toHaveAttribute("data-phase", "run");
+    expect(await page.evaluate(() => window.scrollY)).toBe(y);
   });
 
   test("back-to-top appears after scrolling and returns to the top", async ({ page }) => {

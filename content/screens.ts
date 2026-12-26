@@ -10,8 +10,8 @@ import type { AppScreen } from "./types";
 // - Calendar Planner: the app's own QA captures in its repo (docs/evidence), test data only.
 // - Social Media Blocker: the app's Figma design exports (screenshotSource "design" on the project).
 // - LoveJoy, DocScanner, MoneyTracker, WorldClock, Auto Clicker, Photo & Video Resizer, Password Manager and
-//   Candlestick Dark: frames exported by the owner from the Avatari Apps Figma file (2026-12-25), also "design".
-//   MoneyTracker, WorldClock, Candlestick Dark and the Password Manager home were exported at 1x, so they are
+//   Candlestick Night: frames exported by the owner from the Avatari Apps Figma file (2026-12-25), also "design".
+//   MoneyTracker, WorldClock, Candlestick Night and the Password Manager home were exported at 1x, so they are
 //   375-390px wide (LoveJoy's onboarding and two of its screens too); the rest are 720px. LoveJoy's chat,
 //   partner-account and profile screens were left out: they show a person's name or user names. Names, photos and logins on them are the designs' placeholder content.
 // - Live apps with no local build to run (Evergreen Basket, Scaniz, Pickup Lines, Truth or Dare, Prank Sound,
@@ -27,10 +27,10 @@ import type { AppScreen } from "./types";
 //   All names, events and posts are the apps' own placeholder data.
 // - TicTacToe: the dev build on the owner's test phone (vivo), its JS served by Metro from a scratch copy of the
 //   repo; the robot opponent and the player's own stats only. Status and navigation bars cropped.
-// - Contacts V1, V2 and V3, Messages V2, Messages V3: their builds on the owner's test phone, inside a temporary
+// - Contacts Pine, Iris and Calm, Messages Blue, Messages Glass: their builds on the owner's test phone, inside a temporary
 //   Android user made for the capture, holding only 20 made-up contacts (555-01xx numbers, example.com emails).
-//   The owner's own contacts and messages were never on screen. Contacts V2's JS came from Metro in a scratch copy.
-//   Messages V3 runs in its own demo mode (fictional fixtures, never the phone's SMS store). Messages V2 has no
+//   The owner's own contacts and messages were never on screen. Contacts Iris's JS came from Metro in a scratch copy.
+//   Messages Glass runs in its own demo mode (fictional fixtures, never the phone's SMS store). Messages Blue has no
 //   demo mode, so a scratch-copy debug build (separate package id) swapped its native SMS module for made-up
 //   conversations and was never given SMS permission.
 // - This Portfolio: the dev server on localhost at iPhone size, dark theme.
@@ -128,16 +128,16 @@ export const screens = {
     { src: "/projects/social-media-blocker/05-session.webp", alt: "Session summary design", kind: "feature", width: 720, height: 1606 },
     { src: "/projects/social-media-blocker/06-profile.webp", alt: "Profile design with focus hours and day streak", kind: "feature", width: 720, height: 1561 },
   ],
-  "messenger-v3": [
-    { src: "/projects/messenger-v3/01-consent.webp", alt: "Your data, explained: what the app reads and why, before it reads anything", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/messenger-v3/02-permissions.webp", alt: "A few permissions: messages, contacts and phone", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/messenger-v3/03-inbox.webp", alt: "Inbox in the liquid-glass theme: favourites, unread markers, read-only senders and a failed send", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/messenger-v3/04-chat.webp", alt: "A conversation with a contact header, reactions, delivery status and the SIM it went out on", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/messenger-v3/05-group.webp", alt: "A group conversation with each sender named", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/messenger-v3/06-contacts.webp", alt: "Contacts: an A to Z list with a side index", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/messenger-v3/07-menu.webp", alt: "Menu: group chats, favourites, archived, scheduled, shared media and blocked", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/messenger-v3/08-personalize.webp", alt: "Personalize a chat: bubble colour, wallpaper and avatars, with a live preview", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/messenger-v3/09-settings.webp", alt: "Settings: notifications, personalize, quick replies, default SMS app, blocked, archived and scheduled", kind: "feature", width: 720, height: 1404 },
+  "messages-glass": [
+    { src: "/projects/messages-glass/01-consent.webp", alt: "Your data, explained: what the app reads and why, before it reads anything", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/messages-glass/02-permissions.webp", alt: "A few permissions: messages, contacts and phone", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/messages-glass/03-inbox.webp", alt: "Inbox in the liquid-glass theme: favourites, unread markers, read-only senders and a failed send", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-glass/04-chat.webp", alt: "A conversation with a contact header, reactions, delivery status and the SIM it went out on", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-glass/05-group.webp", alt: "A group conversation with each sender named", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-glass/06-contacts.webp", alt: "Contacts: an A to Z list with a side index", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-glass/07-menu.webp", alt: "Menu: group chats, favourites, archived, scheduled, shared media and blocked", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-glass/08-personalize.webp", alt: "Personalize a chat: bubble colour, wallpaper and avatars, with a live preview", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-glass/09-settings.webp", alt: "Settings: notifications, personalize, quick replies, default SMS app, blocked, archived and scheduled", kind: "feature", width: 720, height: 1404 },
   ],
   "evergreen-basket": [
     { src: "/projects/evergreen-basket/01-home.webp", alt: "Home: delivery location, search, category tabs, a fresh-produce banner and the vegetable shelf", kind: "feature", width: 720, height: 1436, group: "Customer app" },
@@ -235,14 +235,14 @@ export const screens = {
     { src: "/projects/docscanner/05-tools.webp", alt: "PDF tools: open, merge, add page, split, page size, edit, password, and format converters", kind: "feature", width: 720, height: 1558 },
     { src: "/projects/docscanner/06-settings.webp", alt: "Settings: theme, date format, favourites, template name, scan quality and cloud sync", kind: "feature", width: 720, height: 1558 },
   ],
-  "candlestick-expo-dark": [
-    { src: "/projects/candlestick-expo-dark/01-onboarding.webp", alt: "Onboarding: begin your journey to financial success", kind: "onboarding", width: 375, height: 811 },
-    { src: "/projects/candlestick-expo-dark/02-language.webp", alt: "Language picker", kind: "onboarding", width: 375, height: 811 },
-    { src: "/projects/candlestick-expo-dark/03-home.webp", alt: "Home: bullish and bearish candlesticks, indicators, quiz, reversal and continuation charts", kind: "feature", width: 375, height: 811 },
-    { src: "/projects/candlestick-expo-dark/04-bullish-patterns.webp", alt: "Bullish candlestick list: hammer, engulfing, piercing line and more", kind: "feature", width: 375, height: 811 },
-    { src: "/projects/candlestick-expo-dark/05-quiz.webp", alt: "Pattern quiz with the right answer marked", kind: "feature", width: 375, height: 811 },
-    { src: "/projects/candlestick-expo-dark/06-progress.webp", alt: "Progress by course", kind: "feature", width: 375, height: 811 },
-    { src: "/projects/candlestick-expo-dark/07-settings.webp", alt: "Settings: progress, language, rate, share and privacy policy", kind: "feature", width: 375, height: 811 },
+  "candlestick-night": [
+    { src: "/projects/candlestick-night/01-onboarding.webp", alt: "Onboarding: begin your journey to financial success", kind: "onboarding", width: 375, height: 811 },
+    { src: "/projects/candlestick-night/02-language.webp", alt: "Language picker", kind: "onboarding", width: 375, height: 811 },
+    { src: "/projects/candlestick-night/03-home.webp", alt: "Home: bullish and bearish candlesticks, indicators, quiz, reversal and continuation charts", kind: "feature", width: 375, height: 811 },
+    { src: "/projects/candlestick-night/04-bullish-patterns.webp", alt: "Bullish candlestick list: hammer, engulfing, piercing line and more", kind: "feature", width: 375, height: 811 },
+    { src: "/projects/candlestick-night/05-quiz.webp", alt: "Pattern quiz with the right answer marked", kind: "feature", width: 375, height: 811 },
+    { src: "/projects/candlestick-night/06-progress.webp", alt: "Progress by course", kind: "feature", width: 375, height: 811 },
+    { src: "/projects/candlestick-night/07-settings.webp", alt: "Settings: progress, language, rate, share and privacy policy", kind: "feature", width: 375, height: 811 },
   ],
   "moneytracker": [
     { src: "/projects/moneytracker/01-start.webp", alt: "Start screen: Money tracker App", kind: "onboarding", width: 390, height: 844 },
@@ -316,49 +316,49 @@ export const screens = {
     { src: "/projects/tictactoe/08-profile.webp", alt: "Profile: level, stats, nickname and avatar", kind: "feature", width: 720, height: 1404 },
     { src: "/projects/tictactoe/09-play-online.webp", alt: "Play online: host a private room or join with a code", kind: "feature", width: 720, height: 1404 },
   ],
-  "contacts-app-v1": [
-    { src: "/projects/contacts-app-v1/01-welcome.webp", alt: "Welcome: your people, one tap away, with no account, no uploads and no ads", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v1/02-permission.webp", alt: "Asks for contacts access and explains what it does with it", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v1/03-people.webp", alt: "People: an A to Z list with a call button on every row", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v1/04-contact.webp", alt: "Contact card: call, message, WhatsApp and email, plus a keep-in-touch reminder", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v1/05-dialpad.webp", alt: "Dialpad", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v1/06-conference.webp", alt: "Conference: save groups you call together", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v1/07-organize.webp", alt: "Organize: duplicates, incomplete contacts, vCard import and export, labels and blocked numbers", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v1/08-settings.webp", alt: "Settings: theme, pure black, list density, name format and sorting", kind: "feature", width: 720, height: 1404 },
+  "contacts-pine": [
+    { src: "/projects/contacts-pine/01-welcome.webp", alt: "Welcome: your people, one tap away, with no account, no uploads and no ads", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/contacts-pine/02-permission.webp", alt: "Asks for contacts access and explains what it does with it", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/contacts-pine/03-people.webp", alt: "People: an A to Z list with a call button on every row", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-pine/04-contact.webp", alt: "Contact card: call, message, WhatsApp and email, plus a keep-in-touch reminder", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-pine/05-dialpad.webp", alt: "Dialpad", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-pine/06-conference.webp", alt: "Conference: save groups you call together", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-pine/07-organize.webp", alt: "Organize: duplicates, incomplete contacts, vCard import and export, labels and blocked numbers", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-pine/08-settings.webp", alt: "Settings: theme, pure black, list density, name format and sorting", kind: "feature", width: 720, height: 1404 },
   ],
-  "contacts-app-v3": [
-    { src: "/projects/contacts-app-v3/01-welcome.webp", alt: "Welcome: calls and favourites, a keypad that finds people, group calls, and everything stays on the phone", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v3/02-phone-app.webp", alt: "Make Contacts your phone app", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v3/03-calls.webp", alt: "Calls: favourites, then recents with all and missed", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v3/04-contacts.webp", alt: "Contacts: an A to Z list with a side index", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v3/05-keypad.webp", alt: "Keypad", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v3/06-groups.webp", alt: "Groups you call together", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v3/07-group.webp", alt: "A group: start a group call and set the calling order", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v3/08-contact.webp", alt: "Contact card: call, message, video and mail, then numbers, email and a reminder", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v3/09-settings.webp", alt: "Settings: theme, accent colour, default phone app, blocked numbers and reminders", kind: "feature", width: 720, height: 1404 },
+  "contacts-calm": [
+    { src: "/projects/contacts-calm/01-welcome.webp", alt: "Welcome: calls and favourites, a keypad that finds people, group calls, and everything stays on the phone", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/contacts-calm/02-phone-app.webp", alt: "Make Contacts your phone app", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/contacts-calm/03-calls.webp", alt: "Calls: favourites, then recents with all and missed", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-calm/04-contacts.webp", alt: "Contacts: an A to Z list with a side index", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-calm/05-keypad.webp", alt: "Keypad", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-calm/06-groups.webp", alt: "Groups you call together", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-calm/07-group.webp", alt: "A group: start a group call and set the calling order", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-calm/08-contact.webp", alt: "Contact card: call, message, video and mail, then numbers, email and a reminder", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-calm/09-settings.webp", alt: "Settings: theme, accent colour, default phone app, blocked numbers and reminders", kind: "feature", width: 720, height: 1404 },
   ],
-  "message-app-v2": [
-    { src: "/projects/message-app-v2/02-intro-schedule.webp", alt: "Intro: schedule messages", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/message-app-v2/03-intro-themes.webp", alt: "Intro: make it yours with chat themes", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/message-app-v2/04-permissions.webp", alt: "A few permissions: SMS, contacts and phone, each with what it is for", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/message-app-v2/05-inbox.webp", alt: "Inbox: all, personal, work and group filters, unread markers and a read-only sender", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/message-app-v2/06-chat.webp", alt: "A conversation with sent ticks, day headers, translate and attachments", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/message-app-v2/07-group.webp", alt: "A group conversation", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/message-app-v2/08-contacts.webp", alt: "Contacts: an A to Z list with a side index", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/message-app-v2/09-menu.webp", alt: "Side menu: group chats, favourites, archived, scheduled, shared media, blocked and personalize", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/message-app-v2/10-accent.webp", alt: "Accent colour: solid and gradient themes with a live preview", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/message-app-v2/11-settings.webp", alt: "Settings: notifications, personalize, default SMS app, blocked, archived and scheduled", kind: "feature", width: 720, height: 1404 },
+  "messages-blue": [
+    { src: "/projects/messages-blue/02-intro-schedule.webp", alt: "Intro: schedule messages", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/messages-blue/03-intro-themes.webp", alt: "Intro: make it yours with chat themes", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/messages-blue/04-permissions.webp", alt: "A few permissions: SMS, contacts and phone, each with what it is for", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/messages-blue/05-inbox.webp", alt: "Inbox: all, personal, work and group filters, unread markers and a read-only sender", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-blue/06-chat.webp", alt: "A conversation with sent ticks, day headers, translate and attachments", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-blue/07-group.webp", alt: "A group conversation", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-blue/08-contacts.webp", alt: "Contacts: an A to Z list with a side index", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-blue/09-menu.webp", alt: "Side menu: group chats, favourites, archived, scheduled, shared media, blocked and personalize", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-blue/10-accent.webp", alt: "Accent colour: solid and gradient themes with a live preview", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/messages-blue/11-settings.webp", alt: "Settings: notifications, personalize, default SMS app, blocked, archived and scheduled", kind: "feature", width: 720, height: 1404 },
   ],
-  "contacts-app-v2": [
-    { src: "/projects/contacts-app-v2/01-welcome.webp", alt: "Welcome: your people, one tap away, with no account and nothing leaving the phone", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v2/02-permission.webp", alt: "Asks for contacts access and says the contacts stay on the device", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v2/03-phone-app.webp", alt: "Make Contacts your phone app: a dialpad that searches, call history, call screens and blocking", kind: "onboarding", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v2/04-people.webp", alt: "People: favourites on top, then an A to Z list with a side index", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v2/05-contact.webp", alt: "Contact card: call, message, WhatsApp and email, then numbers, email and a reminder", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v2/06-dialpad.webp", alt: "Dialpad that finds contacts as you type", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v2/07-conference.webp", alt: "Conference: save the people you call together and merge them into one call", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v2/08-organize.webp", alt: "Organize: duplicates, incomplete contacts, vCard import and export, labels and blocked numbers", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v2/09-menu.webp", alt: "Side menu: new contact, favourites, dialpad, blocked numbers and clean-up tools", kind: "feature", width: 720, height: 1404 },
-    { src: "/projects/contacts-app-v2/10-settings.webp", alt: "Settings: theme, sorting, what shows under the name, phone, reminders and where new contacts are saved", kind: "feature", width: 720, height: 1404 },
+  "contacts-iris": [
+    { src: "/projects/contacts-iris/01-welcome.webp", alt: "Welcome: your people, one tap away, with no account and nothing leaving the phone", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/contacts-iris/02-permission.webp", alt: "Asks for contacts access and says the contacts stay on the device", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/contacts-iris/03-phone-app.webp", alt: "Make Contacts your phone app: a dialpad that searches, call history, call screens and blocking", kind: "onboarding", width: 720, height: 1404 },
+    { src: "/projects/contacts-iris/04-people.webp", alt: "People: favourites on top, then an A to Z list with a side index", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-iris/05-contact.webp", alt: "Contact card: call, message, WhatsApp and email, then numbers, email and a reminder", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-iris/06-dialpad.webp", alt: "Dialpad that finds contacts as you type", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-iris/07-conference.webp", alt: "Conference: save the people you call together and merge them into one call", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-iris/08-organize.webp", alt: "Organize: duplicates, incomplete contacts, vCard import and export, labels and blocked numbers", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-iris/09-menu.webp", alt: "Side menu: new contact, favourites, dialpad, blocked numbers and clean-up tools", kind: "feature", width: 720, height: 1404 },
+    { src: "/projects/contacts-iris/10-settings.webp", alt: "Settings: theme, sorting, what shows under the name, phone, reminders and where new contacts are saved", kind: "feature", width: 720, height: 1404 },
   ],
 } satisfies Record<string, AppScreen[]>;

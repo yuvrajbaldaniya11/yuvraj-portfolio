@@ -1,0 +1,236 @@
+/* App Dash: an endless runner in a landscape phone. The frame mirrors the
+ * portrait .phone (components/work/screens.css) turned on its side: bezel,
+ * elliptical corners and a punch-hole camera on the left edge. Colours come
+ * from the site tokens, read by the canvas too, so it follows theme and accent. */
+
+.ad-device {
+  max-width: 46rem;
+}
+.ad-phone {
+  position: relative;
+  aspect-ratio: 19.5 / 9;
+  /* A minimum in px keeps the bezel visible on small phones. */
+  padding: max(7px, 1.6%) max(9px, 1.5%);
+  border-radius: 6.5% / 14%;
+  background: #0b0b0a;
+  box-shadow:
+    0 0 0 1px hsl(0 0% 100% / 0.1) inset,
+    0 1px 0 hsl(0 0% 100% / 0.14) inset,
+    0 30px 60px -24px hsl(0 0% 0% / 0.65),
+    0 0 80px -30px hsl(var(--primary) / 0.35);
+}
+/* Punch-hole camera on the left bezel side of the screen. */
+.ad-phone::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3.2%;
+  width: 1.6%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: #050505;
+  box-shadow: 0 0 0 1px hsl(0 0% 100% / 0.08);
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+/* Side buttons. */
+.ad-phone::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 22%;
+  width: 12%;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: #1c1c1a;
+}
+
+.ad-stage {
+  height: 100%;
+  border-radius: 5% / 11%;
+  outline: none;
+}
+.ad-stage:focus-visible {
+  box-shadow: 0 0 0 2px hsl(var(--primary));
+}
+.ad-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: hsl(var(--card));
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  container-type: size;
+}
+.ad-stage[data-phase="run"] .ad-screen { cursor: pointer; }
+.ad-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Corner buttons sit above the overlay, so Pause/Resume and Full screen always work. */
+.ad-pause {
+  position: absolute;
+  z-index: 1;
+  top: 6%;
+  left: 7%;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--secondary) / 0.85);
+  color: hsl(var(--foreground));
+}
+
+.ad-full {
+  left: auto;
+  right: 4.5%;
+  top: auto;
+  bottom: 8%;
+}
+
+/* Full screen: the phone frame goes, the screen fills the display at 19.5:9. */
+.ad-device[data-full] {
+  display: grid;
+  place-items: center;
+  max-width: none;
+  margin: 0;
+  background: #000;
+}
+.ad-device[data-full] .ad-phone {
+  width: min(100vw, 100dvh * 19.5 / 9);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ad-device[data-full] .ad-phone::before,
+.ad-device[data-full] .ad-phone::after { display: none; }
+.ad-device[data-full] .ad-stage { border-radius: 0; }
+
+.ad-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  text-align: center;
+  background: hsl(var(--card) / 0.72);
+  backdrop-filter: blur(2px);
+  animation: ad-in 0.3s ease both;
+}
+.ad-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.ad-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.ad-sub {
+  font-size: 0.85rem;
+  color: hsl(var(--muted-foreground));
+}
+.ad-hint {
+  font-size: 0.7rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.ad-btn {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.ad-btn:hover { filter: brightness(1.06); }
+.ad-btn:active { transform: scale(0.97); }
+.ad-btn-ghost {
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+}
+
+/* Small landscape screens (phones in portrait): keep the overlay to the essentials. */
+@container (max-height: 170px) {
+  .ad-overlay { gap: 0.2rem; }
+  .ad-title { font-size: 1.25rem; }
+  .ad-sub { font-size: 0.7rem; }
+  .ad-kicker, .ad-hint { display: none; }
+  .ad-btn { min-height: 1.9rem; padding: 0 0.8rem; font-size: 0.72rem; }
+  .ad-pause { width: 1.6rem; height: 1.6rem; }
+}
+
+/* ── Below the phone: profile and the shelf of collected apps ───────────── */
+.ad-card {
+  padding: 1.1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  background: hsl(var(--card));
+}
+.ad-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: hsl(var(--secondary));
+  box-shadow: 0 0 0 2px hsl(var(--card)), 0 0 0 4px hsl(var(--primary));
+  font-weight: 700;
+}
+.ad-avatar img {
+  object-fit: cover;
+  object-position: top;
+}
+.ad-chip {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--secondary));
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.ad-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ad-shelf-item {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  box-shadow: 0 0 0 1px hsl(var(--border));
+  animation: ad-pop 0.35s ease both;
+  transition: transform 0.15s ease;
+}
+.ad-shelf-item:hover { transform: translateY(-2px); }
+.ad-shelf-item img { display: block; width: 40px; height: 40px; }
+
+@keyframes ad-in {
+  from { opacity: 0; }
+}
+@keyframes ad-pop {
+  from { opacity: 0; transform: scale(0.6); }
+}

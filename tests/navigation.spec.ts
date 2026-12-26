@@ -87,6 +87,23 @@ test.describe("routes", () => {
   }
 });
 
+test("renamed case studies redirect from their old URLs", async ({ request }) => {
+  const renamed = {
+    "candlestick-expo-dark": "candlestick-night",
+    "message-app-v2": "messages-blue",
+    "messenger-v3": "messages-glass",
+    "contacts-app-v1": "contacts-pine",
+    "contacts-app-v2": "contacts-iris",
+    "contacts-app-v3": "contacts-calm",
+  };
+  for (const [from, to] of Object.entries(renamed)) {
+    const res = await request.get(`/works/${from}`, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers()["location"], from).toBe(`/works/${to}`);
+    expect((await request.get(`/works/${to}`)).status(), to).toBe(200);
+  }
+});
+
 test.describe("header navigation", () => {
   for (const id of HOME_SECTIONS) {
     test(`header link scrolls to #${id}`, async ({ page }, info) => {

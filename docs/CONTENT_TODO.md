@@ -102,12 +102,12 @@ under `/public/projects/<slug>/`, status and navigation bars cropped.
 | Candlestick | Released Android app on a test phone, offline so no ads show (no web build: React Native CLI) |
 | Calendar Planner | The app's own QA captures (`docs/evidence` in its repo), test data only |
 | Social Media Blocker | Its Figma design exports, labelled "from the design file" everywhere they show (`screenshotSource: "design"`) |
-| LoveJoy, DocScanner, MoneyTracker, WorldClock, Auto Clicker, Photo & Video Resizer, Password Manager, Candlestick Dark | Frames the owner exported from the "Avatari Apps (Copy)" Figma file on 2026-12-25, also `screenshotSource: "design"`. MoneyTracker, WorldClock, Candlestick Dark, the Password Manager home and LoveJoy's onboarding came out at 1x (375–390px wide), so they look softer than the 720px ones: re-export those frames at 2x and drop them in under the same file names to sharpen them. Names, photos and logins on them are the designs' placeholder content; LoveJoy's chat, partner-account and profile screens were left out because they show a person's name or user names |
+| LoveJoy, DocScanner, MoneyTracker, WorldClock, Auto Clicker, Photo & Video Resizer, Password Manager, Candlestick Night | Frames the owner exported from the "Avatari Apps (Copy)" Figma file on 2026-12-25, also `screenshotSource: "design"`. MoneyTracker, WorldClock, Candlestick Night, the Password Manager home and LoveJoy's onboarding came out at 1x (375–390px wide), so they look softer than the 720px ones: re-export those frames at 2x and drop them in under the same file names to sharpen them. Names, photos and logins on them are the designs' placeholder content; LoveJoy's chat, partner-account and profile screens were left out because they show a person's name or user names |
 | Evergreen Basket | Customer app: the plain app screens from its Google Play listing. Delivery partner app: its own listing ("Evergreenbasket partner"), the partner's name blurred. Both in the phone frame, in their own strips (`group`). Admin, seller and storefront web screens still to come: they need a sign-in to the live panels (the source repo `GloseryApp---10-Minute-Deliveries` is empty), and are then added with `frame: "browser"` |
 | Scaniz, Pickup Lines, Truth or Dare, Prank Sound, Messages, Lobby | Their Google Play listing art, which already draws a device and a caption, so it is shown as plain cards (`frame: "none"` per screen, `screenshotSource: "store"`). Duplicate tablet uploads were dropped, and so was Scaniz's "My codes" screen, which shows a phone number |
 | Taali | Its live site at iPhone size, signed in by the owner in a separate browser profile (the build is private behind sign-in). Admin pages left out: they name each song's source. Icon from the site's web manifest |
 | TicTacToe | Its dev build on the owner's test phone (vivo), the JS served by Metro from a scratch copy of the repo; robot opponent and the player's own stats only |
-| Contacts V1, V2, V3, Messages V2, Messages V3 | Their builds on the same phone, inside a temporary Android user created for the capture and deleted afterwards, holding only 20 made-up contacts (555-01xx numbers, example.com emails). The owner's own contacts and messages were never on screen. Messages V3 runs in its own demo mode (the app's fictional fixtures, never the phone's SMS store). Messages V2 has no demo mode: a debug build from a scratch copy, under a separate package id (`com.hippo.messages.capture`) and never given SMS permission, swapped its native SMS module for made-up conversations; its intro screens are from the installed build. The repos were not changed |
+| Contacts Pine, Iris and Calm, Messages Blue, Messages Glass | Their builds on the same phone, inside a temporary Android user created for the capture and deleted afterwards, holding only 20 made-up contacts (555-01xx numbers, example.com emails). The owner's own contacts and messages were never on screen. Messages Glass runs in its own demo mode (the app's fictional fixtures, never the phone's SMS store). Messages Blue has no demo mode: a debug build from a scratch copy, under a separate package id (`com.hippo.messages.capture`) and never given SMS permission, swapped its native SMS module for made-up conversations; its intro screens are from the installed build. The repos were not changed |
 | This Portfolio | The dev server at iPhone size, dark theme |
 | Daily Hacks, UnifiedClubs | Their repos (VrajGaudani on GitHub; React Native CLI, no web build) run on Expo web through react-native-web in a scratch copy, with web stand-ins for the gradient and icon modules. The repos were not changed. Names, events and posts are the apps' own placeholder data |
 
@@ -121,7 +121,7 @@ this location" for every Delhi-NCR point tried, so its storefront shows no produ
 
 Still without screens: Task Manager.
 - Task Manager (Expo, no web dependencies) needs its back end to show more than a login screen.
-Contacts V3 uses its store feature graphic as the cover.
+Contacts Calm uses its store feature graphic as the cover.
 
 To add screens for a project: put the files under `/public/projects/<slug>/`, list them in `content/screens.ts`, point
 the project's `screenshots` at them, and set `tint` (and `showcase` / `previewScreens` for the home stack).
@@ -132,7 +132,7 @@ the project's `screenshots` at them, and set `tint` (and `showcase` / `previewSc
 **App icons** for the new and existing workspace apps were taken from each repo (`assets/icon.png`, or the Android
 launcher icon); Taali's from its site's web manifest, Password Manager's from its repo. **Placeholder logos**
 (2026-12-25, owner: "simple logo for now, change later"): Milan, Social Media Blocker, This Portfolio, Daily Hacks and
-UnifiedClubs, and DocScanner, MoneyTracker, WorldClock, Photo & Video Resizer and Candlestick Dark, and LoveJoy, use a
+UnifiedClubs, and DocScanner, MoneyTracker, WorldClock, Photo & Video Resizer and Candlestick Night, and LoveJoy, use a
 simple mark drawn for the portfolio (`/public/apps/<slug>.png`); replace the file to swap it. Auto Clicker's logo is
 the app-icon artwork from its Figma page. TicTacToe's logo is the repo's own `src/assets/LogoIcon.svg` on a
 dark purple tile, because its launcher icon is still the default template one.
@@ -218,8 +218,8 @@ as shipped.**
 
 ### Added from the tracker (8 new, all incoming)
 
-TicTacToe · LoveJoy · Candlestick Dark · Social Media Blocker ·
-Messages V2 (blue theme) · Messages V3 (liquid glass) · Contacts V1 (green) / V2 (blue) / V3 (iOS style). Titles follow each app's own launcher name.
+TicTacToe · LoveJoy · Candlestick Night · Social Media Blocker ·
+Messages Blue (blue theme) · Messages Glass (liquid glass) · Contacts Pine (green) / Contacts Iris (blue) / Contacts Calm (iOS style) · Candlestick Night (dark). The repos call them Contacts, Contacts V2, Contacts V3, Messages V2, Messages V3 and Candlestick; the owner chose these theme names on 2026-12-26 (Pine and Iris are the V1 and V2 brand colours).
 
 The tracker gives only names for **Lobby** and **LoveJoy**, so their category and
 feature summary are flagged in `needsVerification`; nothing was invented for them.
