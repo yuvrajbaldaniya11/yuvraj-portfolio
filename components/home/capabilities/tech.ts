@@ -3,7 +3,7 @@ import type { TechIconKey } from "./tech-icons";
 
 /**
  * `label` is the exact item or group title in content/skills.ts (also the
- * tile's accessible name and the memory-game face name); `short` is the
+ * tile's accessible name); `short` is the
  * caption shown on the tile when the skills label is a longer phrase.
  */
 export type Tech = { label: string; short?: string; icon: TechIconKey };
@@ -43,7 +43,3 @@ const KNOWN = new Set(skills.flatMap((g) => [g.title, ...g.items]));
 
 /** Capability tiles, in display order. */
 export const TECH_TILES: Tech[] = CANDIDATES.filter((t) => KNOWN.has(t.label));
-
-/** Eight faces for the memory game (pairs), by label: React.js shares React Native's mark. */
-const FACE_LABELS = ["React Native", "TypeScript", "JavaScript", "Node.js", "MongoDB", "Firebase", "Redux Toolkit", "Git"];
-export const GAME_FACES: Tech[] = FACE_LABELS.flatMap((label) => TECH_TILES.filter((t) => t.label === label));

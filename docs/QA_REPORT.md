@@ -73,7 +73,7 @@ The test suite lives in `tests/`:
 | File | What it checks |
 |---|---|
 | `navigation.spec.ts` | Every route, 404s, nav, scrollspy, hash links, modal ↔ case study, and no console errors |
-| `interactions.spec.ts` | Theme and accent persistence, palette, mobile menu, modal focus trap and arrows, memory game, scramble, pause switch, `rel=noopener` |
+| `interactions.spec.ts` | Theme and accent persistence, palette, mobile menu, modal focus trap and arrows, Guess the App quiz, scramble, pause switch, `rel=noopener` |
 | `responsive.spec.ts` | 21 routes × 8 widths (320–1920) with no horizontal overflow and no content clipped at the viewport edge |
 | `accessibility.spec.ts` | axe (WCAG 2 A/AA plus best practice) on 21 routes in dark and light, reduced motion, skip link, visible focus |
 | `content.spec.ts` | Owner content and stats, no `href="#"`, no `tel:`, no street address or phone (including inside the resume PDF), GitHub URL |

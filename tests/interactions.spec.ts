@@ -237,25 +237,38 @@ test.describe("home widgets", () => {
     await expect(h1(page)).toHaveText("Engineering Notes");
   });
 
-  test("memory game flips cards and counts moves", async ({ page }) => {
+  test("Guess the App quiz plays eight rounds and ends on the profile card", async ({ page }) => {
     await gotoReady(page, "/");
     const game = page.locator("#games");
     await game.scrollIntoViewIfNeeded();
-    const moves = game.locator("dl > div").filter({ hasText: "Moves" }).locator("dd");
-    await expect(moves).toHaveText("0");
-    const card1 = game.getByRole("button", { name: /^Card 1:/ });
-    const card2 = game.getByRole("button", { name: /^Card 2:/ });
-    await expect(card1).toHaveAccessibleName("Card 1: face down");
+    await game.getByRole("button", { name: "Play" }).click();
 
-    await card1.click();
-    await expect(card1).not.toHaveAccessibleName("Card 1: face down");
-    await card2.click();
-    await expect(card2).not.toHaveAccessibleName("Card 2: face down");
-    await expect(moves).toHaveText("1");
+    const score = game.locator(".aq-score");
+    let expected = 0;
+    let streak = 0;
+    for (let round = 1; round <= 8; round++) {
+      await expect(game.locator(".aq-top")).toContainText(`${round}/8`);
+      const answers = game.getByRole("list", { name: "Answers" }).getByRole("button");
+      await expect(answers).toHaveCount(4);
+      // Pick the first answer: exactly one answer is then marked right, and the score follows.
+      await answers.first().click();
+      await expect(answers.and(page.locator("[data-state=right]"))).toHaveCount(1);
+      const right = (await answers.first().getAttribute("data-state")) === "right";
+      streak = right ? streak + 1 : 0;
+      if (right) expected += 100 + 20 * (streak - 1);
+      await expect(score).toContainText(String(expected));
+      const next = game.getByRole("button", { name: round < 8 ? "Next" : "See my score" });
+      await expect(next).toBeFocused();
+      await next.click();
+    }
 
-    await game.getByRole("button", { name: "Reset" }).click();
-    await expect(moves).toHaveText("0");
-    await expect(card1).toHaveAccessibleName("Card 1: face down");
+    await expect(game.getByText("Your score")).toBeVisible();
+    await expect(game.locator(".aq-done")).toContainText(String(expected));
+    await expect(game.getByRole("link", { name: "Get in touch" })).toHaveAttribute("href", "#contact");
+    await expect(game.getByRole("link", { name: "See my apps" })).toHaveAttribute("href", "#projects");
+    await game.getByRole("button", { name: "Play again" }).click();
+    await expect(game.locator(".aq-top")).toContainText("1/8");
+    await expect(score).toContainText("0");
   });
 
   test("back-to-top appears after scrolling and returns to the top", async ({ page }) => {

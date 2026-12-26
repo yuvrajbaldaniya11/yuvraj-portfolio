@@ -9,8 +9,8 @@ import type { AppScreen } from "./types";
 // - Candlestick (React Native CLI, no web build): the released Android app, offline so no ads show.
 // - Calendar Planner: the app's own QA captures in its repo (docs/evidence), test data only.
 // - Social Media Blocker: the app's Figma design exports (screenshotSource "design" on the project).
-// - LoveJoy, DocScanner, MoneyTracker, WorldClock, Auto Clicker, Photo & Video Resizer, Password Manager and Candlestick
-//   Expo — Dark Mode: frames exported by the owner from the Avatari Apps Figma file (2026-12-25), also "design".
+// - LoveJoy, DocScanner, MoneyTracker, WorldClock, Auto Clicker, Photo & Video Resizer, Password Manager and
+//   Candlestick Dark: frames exported by the owner from the Avatari Apps Figma file (2026-12-25), also "design".
 //   MoneyTracker, WorldClock, Candlestick Dark and the Password Manager home were exported at 1x, so they are
 //   375-390px wide (LoveJoy's onboarding and two of its screens too); the rest are 720px. LoveJoy's chat,
 //   partner-account and profile screens were left out: they show a person's name or user names. Names, photos and logins on them are the designs' placeholder content.
@@ -27,10 +27,10 @@ import type { AppScreen } from "./types";
 //   All names, events and posts are the apps' own placeholder data.
 // - TicTacToe: the dev build on the owner's test phone (vivo), its JS served by Metro from a scratch copy of the
 //   repo; the robot opponent and the player's own stats only. Status and navigation bars cropped.
-// - Contacts V1, V2 and V3, Message App V2, Messenger V3: their builds on the owner's test phone, inside a temporary
+// - Contacts V1, V2 and V3, Messages V2, Messages V3: their builds on the owner's test phone, inside a temporary
 //   Android user made for the capture, holding only 20 made-up contacts (555-01xx numbers, example.com emails).
 //   The owner's own contacts and messages were never on screen. Contacts V2's JS came from Metro in a scratch copy.
-//   Messenger V3 runs in its own demo mode (fictional fixtures, never the phone's SMS store). Message App V2 has no
+//   Messages V3 runs in its own demo mode (fictional fixtures, never the phone's SMS store). Messages V2 has no
 //   demo mode, so a scratch-copy debug build (separate package id) swapped its native SMS module for made-up
 //   conversations and was never given SMS permission.
 // - This Portfolio: the dev server on localhost at iPhone size, dark theme.

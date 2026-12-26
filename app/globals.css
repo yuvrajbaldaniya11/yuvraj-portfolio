@@ -491,7 +491,7 @@ html:not(.js) [data-menu-toggle] {
 #experience { --cis: 1630px; }
 #notes { --cis: 990px; }
 #background { --cis: 690px; }
-#games { --cis: 710px; }
+#games { --cis: 1120px; }
 #contact { --cis: 1240px; }
 @media (max-width: 359px) {
   #pipeline { --cis: 6620px; }
@@ -500,7 +500,7 @@ html:not(.js) [data-menu-toggle] {
   #apps { --cis: 1430px; }
   #skills { --cis: 3570px; }
   #experience { --cis: 1850px; }
-  #games { --cis: 760px; }
+  #games { --cis: 1090px; }
   #contact { --cis: 1340px; }
 }
 @media (min-width: 641px) {
@@ -512,7 +512,7 @@ html:not(.js) [data-menu-toggle] {
   #experience { --cis: 1450px; }
   #notes { --cis: 1080px; }
   #background { --cis: 560px; }
-  #games { --cis: 1000px; }
+  #games { --cis: 1190px; }
   #contact { --cis: 1290px; }
 }
 @media (min-width: 900px) {
@@ -524,6 +524,7 @@ html:not(.js) [data-menu-toggle] {
   #skills { --cis: 2890px; }
   #experience { --cis: 1240px; }
   #background { --cis: 500px; }
+  #games { --cis: 1260px; }
 }
 @media (min-width: 1024px) {
   #pipeline { --cis: 3600px; }
@@ -533,6 +534,7 @@ html:not(.js) [data-menu-toggle] {
   #skills { --cis: 1520px; }
   #notes { --cis: 1130px; }
   #background { --cis: 490px; }
+  #games { --cis: 1125px; }
   #contact { --cis: 830px; }
 }
 @media (min-width: 1280px) {
@@ -543,7 +545,7 @@ html:not(.js) [data-menu-toggle] {
   #skills { --cis: 1910px; }
   #experience { --cis: 1260px; }
   #notes { --cis: 1060px; }
-  #games { --cis: 1020px; }
+  #games { --cis: 1140px; }
   #contact { --cis: 740px; }
 }
 
