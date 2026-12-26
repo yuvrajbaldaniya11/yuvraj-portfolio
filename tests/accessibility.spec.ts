@@ -131,3 +131,25 @@ test.describe("keyboard", () => {
     });
   }
 });
+
+test.describe("axe: Byte's tour bubble", () => {
+  test.use({ reducedMotion: "reduce" });
+  for (const mode of ["dark", "light"] as const) {
+    test(`tour stop (${mode})`, async ({ page }) => {
+      await presetTheme(page, { mode });
+      await gotoReady(page, "/", { guide: true });
+      const tip = page.getByRole("dialog", { name: "Byte" });
+      await tip.getByRole("button", { name: "Show me around" }).click({ timeout: 10_000 });
+      await expect(tip).toContainText("Stop 1 of 9");
+      const results = await new AxeBuilder({ page })
+        .include(".byte-tip")
+        .include(".byte-pet")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze();
+      const blocking = results.violations
+        .filter((v) => v.impact === "serious" || v.impact === "critical")
+        .map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(" ")).slice(0, 4).join(" | ")}`);
+      expect(blocking).toEqual([]);
+    });
+  }
+});

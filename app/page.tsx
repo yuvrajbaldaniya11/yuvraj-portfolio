@@ -16,6 +16,7 @@ import { FunAndGames } from "@/components/home/FunAndGames";
 import { ContactSection } from "@/components/home/ContactSection";
 import { OutlineMarquee } from "@/components/home/OutlineMarquee";
 import { HashLanding } from "@/components/home/HashLanding";
+import { Guide } from "@/components/guide/Guide";
 
 /**
  * Home. Section order follows the reference portfolio: a deep dive into what
@@ -49,6 +50,7 @@ export default function Home() {
       <OutlineMarquee />
       <Footer />
       <HashLanding />
+      <Guide />
     </>
   );
 }

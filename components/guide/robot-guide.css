@@ -1,0 +1,218 @@
+/* Byte, the robot guide. Fixed above the page (the header is z-50, the scroll
+ * bar z-70, the custom cursor z-100). Byte flies with a transform transition,
+ * floats and blinks; all of it stops for prefers-reduced-motion and
+ * html[data-motion="off"] through the global rules plus the ones at the end. */
+
+.byte-pet {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 76;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border-radius: 1.2rem;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.85s cubic-bezier(0.5, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.byte-pet[data-dragging] {
+  cursor: grabbing;
+  transition: none;
+}
+.byte-pet:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 4px;
+}
+@media (max-width: 639px) {
+  .byte-pet { width: 56px; height: 56px; }
+}
+
+.byte-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.byte-body {
+  transform-origin: 40px 70px;
+  animation: byte-float 3.2s ease-in-out infinite;
+}
+.byte-pet[data-mood="fly"] .byte-body { animation: byte-fly 0.5s ease-in-out infinite; }
+.byte-pet[data-mood="happy"] .byte-body { animation: byte-wiggle 0.35s ease-in-out infinite; }
+.byte-pet[data-mood="talk"] .byte-arm-r { animation: byte-wave 0.6s ease-in-out 2; }
+
+.byte-shadow { fill: hsl(0 0% 0% / 0.25); }
+.byte-shell { fill: hsl(var(--primary)); }
+.byte-shine { fill: url(#none); fill: hsl(0 0% 100% / 0.12); clip-path: inset(0 55% 0 0 round 13px); }
+.byte-arm { fill: hsl(var(--primary)); filter: brightness(0.85); transform-box: fill-box; transform-origin: 50% 10%; }
+.byte-ink, .byte-eye-line { stroke: #0c120f; fill: none; }
+.byte-ink-fill { fill: #0c120f; }
+.byte-screen { fill: #0c120f; }
+.byte-eye {
+  fill: hsl(var(--primary));
+  filter: brightness(1.25);
+  transform: translate(var(--ex, 0), var(--ey, 0));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: byte-blink 4.6s infinite;
+}
+.byte-eye-line { stroke: hsl(var(--primary)); stroke-width: 2.4; stroke-linecap: round; filter: brightness(1.25); }
+.byte-eye-happy, .byte-eye-sleep { display: none; }
+.byte-pet[data-mood="happy"] .byte-eye-open,
+.byte-pet[data-mood="sleep"] .byte-eye-open { display: none; }
+.byte-pet[data-mood="happy"] .byte-eye-happy,
+.byte-pet[data-mood="sleep"] .byte-eye-sleep { display: inline; }
+.byte-mouth { stroke: hsl(var(--primary)); stroke-width: 2; stroke-linecap: round; fill: none; filter: brightness(1.25); }
+.byte-pet[data-mood="talk"] .byte-mouth { animation: byte-talk 0.22s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.byte-blush { fill: #f472b6; opacity: 0; transition: opacity 0.2s; }
+.byte-pet[data-mood="happy"] .byte-blush { opacity: 0.8; }
+.byte-button { fill: hsl(0 0% 0% / 0.25); }
+.byte-bulb { fill: #fbbf24; animation: byte-bulb 2.4s ease-in-out infinite; }
+.byte-hearts { fill: #f472b6; opacity: 0; }
+.byte-pet[data-mood="happy"] .byte-hearts { animation: byte-hearts 0.9s ease-out infinite; }
+
+/* Bring-back button after "Hide Byte": small, bottom left, out of the way. */
+.byte-recall {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.25rem;
+  z-index: 40;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.3rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--card));
+  box-shadow: 0 10px 24px -12px hsl(0 0% 0% / 0.5);
+  transition: transform 0.15s ease;
+}
+.byte-recall:hover { transform: translateY(-2px); }
+.byte-recall .byte-body { animation: none; }
+
+/* ── Bubble ───────────────────────────────────────────────────────────── */
+.byte-tip {
+  position: fixed;
+  z-index: 75;
+  width: min(368px, calc(100vw - 24px));
+  border: 1px solid hsl(var(--border));
+  border-radius: 1.25rem;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  box-shadow: 0 30px 70px -24px hsl(0 0% 0% / 0.55);
+  animation: byte-tip-in 0.3s ease both;
+  transition: left 0.6s cubic-bezier(0.5, 0, 0.2, 1), top 0.6s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.byte-tip-sheet {
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: auto;
+}
+.byte-tip[data-mode="paused"] { width: auto; max-width: calc(100vw - 24px); }
+
+.byte-text { font-size: 0.9rem; line-height: 1.45; }
+/* The full text holds the bubble's size while the typed copy fills in on top. */
+.byte-type { position: relative; display: block; }
+.byte-type-ghost { visibility: hidden; }
+.byte-type-live { position: absolute; inset: 0; }
+.byte-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: hsl(var(--primary));
+  animation: byte-caret 0.8s steps(1) infinite;
+}
+
+.byte-live {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.9rem;
+  background: hsl(var(--secondary));
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+.byte-live-label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.15rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.byte-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+  box-shadow: 0 0 0 0 hsl(var(--primary) / 0.6);
+  animation: byte-ping 1.6s ease-out infinite;
+}
+.byte-progress {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.75rem;
+}
+.byte-progress li {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: hsl(var(--muted-foreground) / 0.25);
+  transition: background-color 0.3s;
+}
+.byte-progress li[data-on] { background: hsl(var(--primary)); }
+
+.byte-btn {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.2rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.byte-btn:hover { filter: brightness(1.06); }
+.byte-btn:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
+.byte-btn-ghost {
+  border: 1px solid hsl(var(--border));
+  background: transparent;
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+.byte-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  color: hsl(var(--muted-foreground));
+}
+.byte-icon-btn:hover { color: hsl(var(--foreground)); }
+
+/* No motion: Byte jumps instead of flying, and nothing floats or blinks. */
+html[data-motion="off"] .byte-pet,
+html[data-motion="off"] .byte-tip { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .byte-pet, .byte-tip { transition: none; }
+}
+
+@keyframes byte-float { 50% { transform: translateY(-3px); } }
+@keyframes byte-fly { 50% { transform: translateY(-4px) rotate(-6deg); } }
+@keyframes byte-wiggle { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+@keyframes byte-wave { 50% { transform: rotate(-150deg); } }
+@keyframes byte-blink { 0%, 94%, 100% { transform: translate(var(--ex, 0), var(--ey, 0)) scaleY(1); } 97% { transform: translate(var(--ex, 0), var(--ey, 0)) scaleY(0.1); } }
+@keyframes byte-talk { to { transform: scaleY(1.8); } }
+@keyframes byte-bulb { 50% { opacity: 0.45; } }
+@keyframes byte-hearts { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-10px); } }
+@keyframes byte-tip-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes byte-caret { 50% { opacity: 0; } }
+@keyframes byte-ping { to { box-shadow: 0 0 0 7px hsl(var(--primary) / 0); } }

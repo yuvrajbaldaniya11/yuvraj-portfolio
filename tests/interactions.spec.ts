@@ -266,16 +266,33 @@ test.describe("home widgets", () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(y);
   });
 
-  test("back-to-top appears after scrolling and returns to the top", async ({ page }) => {
-    await gotoReady(page, "/");
-    const btn = page.getByRole("button", { name: "Back to top" });
-    await expect(btn).toHaveCount(0);
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(btn).toBeVisible();
-    await btn.click();
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    await expect(page.locator("main#main")).toBeFocused();
-    await expect(btn).toHaveCount(0);
+  test("Byte introduces itself, tours the sections, pauses on scroll and can be hidden", async ({ page }) => {
+    await gotoReady(page, "/", { guide: true });
+    const tip = page.getByRole("dialog", { name: "Byte" });
+    await expect(tip).toContainText("Hi, I'm Byte", { timeout: 8000 });
+
+    await tip.getByRole("button", { name: "Show me around" }).click();
+    await expect(tip).toContainText("Stop 1 of 9");
+    await expect(tip.getByRole("button", { name: "Next" })).toBeFocused();
+    await tip.getByRole("button", { name: "Next" }).click();
+    await expect(tip).toContainText("Stop 2 of 9");
+    await expect.poll(() => page.evaluate(() => document.getElementById("pipeline")!.getBoundingClientRect().top)).toBeLessThan(200);
+    await tip.getByRole("button", { name: "Back" }).click();
+    await expect(tip).toContainText("Stop 1 of 9");
+
+    // Scrolling by hand hands control back to the visitor.
+    await page.mouse.wheel(0, 300);
+    await expect(tip).toContainText("Tour paused at 1/9");
+    await tip.getByRole("button", { name: "Resume" }).click();
+    await expect(tip).toContainText("Stop 1 of 9");
+
+    await page.keyboard.press("Escape");
+    await expect(tip).toHaveCount(0);
+    await page.getByRole("button", { name: /^Byte, the site guide/ }).click();
+    await tip.getByRole("button", { name: "Hide Byte" }).click();
+    await expect(page.getByRole("button", { name: "Bring Byte back" })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Bring Byte back" })).toBeVisible();
   });
 
   test('"View my work" goes to /works', async ({ page }) => {

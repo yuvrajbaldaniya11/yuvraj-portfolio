@@ -6,7 +6,6 @@ import { ThemeSync } from "@/components/theme/ThemeSync";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { CustomCursor } from "@/components/layout/CustomCursor";
-import { BackToTop } from "@/components/layout/BackToTop";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { SiteJsonLd } from "@/components/seo/JsonLd";
 import "./globals.css";
@@ -52,7 +51,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
           <ScrollProgress />
           {children}
-          <BackToTop />
         </MotionProvider>
         <CustomCursor />
         <SiteJsonLd />

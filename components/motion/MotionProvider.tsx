@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { LazyMotion, MotionConfig } from "motion/react";
 
 // Feature bundles load in a separate chunk after hydration, so the shared
-// layout (ScrollProgress, BackToTop, Header, palette) only ships the small
+// layout (ScrollProgress, Header, palette) only ships the small
 // `m` components instead of the full `motion` bundle on every route.
 const loadAnimation = () => import("./features").then((r) => r.animationFeatures);
 const loadLayout = () => import("./features").then((r) => r.layoutFeatures);

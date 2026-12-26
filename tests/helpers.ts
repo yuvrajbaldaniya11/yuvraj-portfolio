@@ -92,7 +92,15 @@ export async function presetTheme(page: Page, { mode, accent }: { mode?: "dark" 
 }
 
 /** Navigate and wait until React has mounted (ThemeSync sets window.__ybMounted). */
-export async function gotoReady(page: Page, path: string) {
+export async function gotoReady(page: Page, path: string, { guide = false }: { guide?: boolean } = {}) {
+  // Byte's first-visit intro would open over the page mid-test; mark it seen unless a test is about the guide.
+  if (!guide) {
+    await page.addInitScript(() => {
+      try {
+        if (!localStorage.getItem("yb-guide")) localStorage.setItem("yb-guide", JSON.stringify({ introSeen: true }));
+      } catch {}
+    });
+  }
   const res = await page.goto(path, { waitUntil: "load" });
   await page.waitForFunction(() => (window as unknown as { __ybMounted?: boolean }).__ybMounted === true);
   return res;

@@ -44,7 +44,6 @@ All personal facts come from `content/*.ts`; never hard-code them in components.
 | `Footer` | Mono row: credit, links (About `/about`, Works `/works`, Experience, Contact), email, `© {year} · All rights reserved` (year via `"use cache"` + `cacheLife("days")`). **`/about` and `/works` must exist** (interior page builders). |
 | `ScrollProgress` **client** | Global 2px top bar (root layout). |
 | `CustomCursor` **client** | Dot + ring; fine pointer ≥768px, no reduced motion. Add `data-cursor` to any non-link element that should grow the ring. |
-| `BackToTop` **client** | Appears after 300px (root layout). |
 | `SkipLink` | "Skip to content" → `#main`. Every page must render `<main id="main">` (add `tabIndex={-1} className="outline-none"`). |
 
 ## Theme (`components/theme`)
@@ -88,7 +87,7 @@ All personal facts come from `content/*.ts`; never hard-code them in components.
 `app/page.tsx` composes: `Header` → `<main id="main">` [`Hero` (#hero), `NameMarquee`, `CapabilityMarquee`, `Stats`,
 **01** `ShipPipeline` (#pipeline), **02** `SelectedWork` (#projects), **03** `StoreApps` (#apps), **04** `AllWork` (#all-work),
 **05** `Capabilities` (#skills), **06** `ExperienceSection` (#experience), **07** `EngineeringNotes` (#notes),
-**08** `Background` (#background), **09** `FunAndGames` (#games), **10** `ContactSection` (#contact)] → `OutlineMarquee` → `Footer` → `HashLanding`.
+**08** `Background` (#background), **09** `FunAndGames` (#games), **10** `ContactSection` (#contact)] → `OutlineMarquee` → `Footer` → `HashLanding` → `Guide` (Byte, the robot guide: intro, 9-stop tour, drag, mute, hide; `components/guide/`).
 
 The numbers are the `SectionHeading number` prop and must stay in document order. When inserting or moving a section:
 1. renumber every `SectionHeading` after it;
