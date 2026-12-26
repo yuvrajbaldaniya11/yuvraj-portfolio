@@ -216,3 +216,13 @@ html[data-motion="off"] .byte-tip { transition: none; }
 @keyframes byte-tip-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @keyframes byte-caret { 50% { opacity: 0; } }
 @keyframes byte-ping { to { box-shadow: 0 0 0 7px hsl(var(--primary) / 0); } }
+
+/* Light theme: the accent is a deep green there, so Byte gets a lighter mint
+   body and brighter eyes to stay friendly and readable on a light page. */
+html[data-color-mode="light"] .byte-shell,
+html[data-color-mode="light"] .byte-arm { fill: color-mix(in oklab, hsl(var(--primary)) 55%, white); }
+html[data-color-mode="light"] .byte-arm { filter: brightness(0.92); }
+html[data-color-mode="light"] .byte-eye { fill: color-mix(in oklab, hsl(var(--primary)) 35%, white); filter: none; }
+html[data-color-mode="light"] .byte-eye-line,
+html[data-color-mode="light"] .byte-mouth { stroke: color-mix(in oklab, hsl(var(--primary)) 35%, white); filter: none; }
+html[data-color-mode="light"] .byte-shadow { fill: hsl(0 0% 0% / 0.12); }
